@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RoomController;
 use Illuminate\Support\Facades\Route;
@@ -24,10 +25,16 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
   Route::post('/bookings', [BookingController::class, 'store']);
   Route::patch('/bookings/{booking}', [BookingController::class, 'update']);
   Route::delete('/bookings/{booking}', [BookingController::class, 'destroy']);
+
+  Route::get('/payments/{payment}', [PaymentController::class, 'show']);
+  Route::post('/payments/{booking}', [PaymentController::class, 'store']);
+  Route::patch('/payments/{payment}', [PaymentController::class, 'update']);
+  Route::delete('/payments/{payment}', [PaymentController::class, 'destroy']);
 });
 
 Route::middleware(['auth:sanctum', 'admin'])->group(function () {
   Route::post('/rooms', [RoomController::class, 'store']);
   Route::patch('/rooms/{room:slug}', [RoomController::class, 'update']);
   Route::delete('/rooms/{room:slug}', [RoomController::class, 'destroy']);
+  Route::get('/payments', [PaymentController::class, 'index']);
 });
