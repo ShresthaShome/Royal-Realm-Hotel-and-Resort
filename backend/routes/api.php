@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RoomController;
 use Illuminate\Support\Facades\Route;
@@ -17,6 +18,12 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 
   Route::get('/rooms', [RoomController::class, 'index']);
   Route::get('/rooms/{room:slug}', [RoomController::class, 'show']);
+
+  Route::get('/bookings', [BookingController::class, 'index']);
+  Route::get('/bookings/{booking}', [BookingController::class, 'show']);
+  Route::post('/bookings', [BookingController::class, 'store']);
+  Route::patch('/bookings/{booking}', [BookingController::class, 'update']);
+  Route::delete('/bookings/{booking}', [BookingController::class, 'destroy']);
 });
 
 Route::middleware(['auth:sanctum', 'admin'])->group(function () {

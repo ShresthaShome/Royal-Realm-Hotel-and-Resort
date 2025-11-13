@@ -105,18 +105,25 @@ class RoomController extends Controller
             return response()->json(['status' => false, 'message' => 'Room not found'], 404);
         }
 
-        $data = $request->validate([
-            'name' => 'string|max:255',
-            'description' => 'nullable|string',
-            'capacity' => 'integer|min:1',
-            'bed_count' => 'integer|min:1',
-            'room_type' => 'nullable|string|max:100',
-            'price_per_night' => 'numeric|min:0',
-            'status' => 'in:available,maintenance,unavailable',
-            'images.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:4096',
-            'amenity_ids' => 'array|nullable',
-            'amenity_ids.*' => 'integer|exists:amenities,id'
-        ]);
+        try {
+            $data = $request->validate([
+                'name' => 'string|max:255',
+                'description' => 'nullable|string',
+                'capacity' => 'integer|min:1',
+                'bed_count' => 'integer|min:1',
+                'room_type' => 'nullable|string|max:100',
+                'price_per_night' => 'numeric|min:0',
+                'status' => 'in:available,maintenance,unavailable',
+                'images.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:4096',
+                'amenity_ids' => 'array|nullable',
+                'amenity_ids.*' => 'integer|exists:amenities,id'
+            ]);
+        } catch (ValidationException $e) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Validation Error',
+            ], 422);
+        }
 
         if ($request->hasFile('images')) {
             foreach ($room->images ?? [] as $oldImage) {
