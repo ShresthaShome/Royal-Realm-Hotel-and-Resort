@@ -1,0 +1,26 @@
+<?php
+
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RoomController;
+use Illuminate\Support\Facades\Route;
+
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
+
+Route::group(['middleware' => ['auth:sanctum']], function () {
+  Route::get('/logout', [AuthController::class, 'logout']);
+
+  Route::get('/@{user:username}', [ProfileController::class, 'show']);
+  Route::patch('/@{user:username}', [ProfileController::class, 'update']);
+  Route::delete('/@{user:username}', [ProfileController::class, 'destroy']);
+
+  Route::get('/rooms', [RoomController::class, 'index']);
+  Route::get('/rooms/{room:slug}', [RoomController::class, 'show']);
+});
+
+Route::middleware(['auth:sanctum', 'admin'])->group(function () {
+  Route::post('/rooms', [RoomController::class, 'store']);
+  Route::patch('/rooms/{room:slug}', [RoomController::class, 'update']);
+  Route::delete('/rooms/{room:slug}', [RoomController::class, 'destroy']);
+});
