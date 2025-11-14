@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Booking;
+use App\Models\Notification;
 use App\Models\Payment;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -63,6 +64,12 @@ class PaymentController extends Controller
             'booking_id' => $booking->id,
             'status' => $data['status'] ?? 'pending',
         ]));
+
+        Notification::create([
+            'user_id' => $booking->user_id,
+            'title' => 'Booking Created',
+            'message' => "Payment of {$payment->amount} for booking #{$booking->id} has been completed successfully.",
+        ]);
 
         return response()->json([
             'status' => true,

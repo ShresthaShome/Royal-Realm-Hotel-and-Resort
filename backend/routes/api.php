@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
@@ -60,6 +61,9 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
   Route::post('/comments/{blog:slug}', [CommentController::class, 'store']);
   Route::patch('/comments/{comment}', [CommentController::class, 'update']);
   Route::delete('/comments/{comment}', [CommentController::class, 'destroy']);
+
+  Route::get('/notifications', [NotificationController::class, 'index']);
+  Route::patch('/notifications/{notification}/read', [NotificationController::class, 'markAsRead']);
 });
 
 Route::middleware(['auth:sanctum', 'admin'])->group(function () {
@@ -80,4 +84,6 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
   Route::post('/staffs', [StaffController::class, 'store']);
   Route::patch('/staffs/@{user:username}', [StaffController::class, 'update']);
   Route::delete('/staffs/@{user:username}', [StaffController::class, 'destroy']);
+
+  Route::delete('/notifications/{notification}', [NotificationController::class, 'destroy']);
 });

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Booking;
+use App\Models\Notification;
 use App\Models\Room;
 use DateTime;
 use Illuminate\Http\Request;
@@ -16,10 +17,11 @@ class BookingController extends Controller
      */
     public function index()
     {
-        $user = Auth::user();
+        $user = auth('sanctum')->user();
+        /** @var \App\Models\User $user */
 
         if ($user->role === 'admin') {
-            $bookings = Booking::with('room', 'user')->latest(50)->get();
+            $bookings = Booking::with('room', 'user')->latest()->take(50)->get();
         } else {
             $bookings = $user->bookings()->with('room')->latest()->get();
         }
@@ -100,6 +102,12 @@ class BookingController extends Controller
             'payment_id' => $data['payment_id'] ?? null,
         ]);
 
+        Notification::create([
+            'user_id' => $data['user_id'],
+            'title' => 'Booking Created',
+            'message' => "Your booking (#{$booking->id}) for room {$booking->room->name} from {$booking->check_in} to {$booking->check_out} has been created.",
+        ]);
+
         return response()->json([
             'status' => true,
             'message' => 'Booking created successfully',
@@ -161,6 +169,12 @@ class BookingController extends Controller
         }
 
         $booking->update($data);
+
+        Notification::create([
+            'user_id' => $booking->user_id,
+            'title' => 'Booking Created',
+            'message' => "Your booking (#{$booking->id}) for room {$booking->room->name} from {$booking->check_in} to {$booking->check_out} has been updated.",
+        ]);
 
         return response()->json([
             'status' => true,
