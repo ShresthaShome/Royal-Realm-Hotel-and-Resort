@@ -14,7 +14,6 @@ class Comment extends Model
         'user_id',
         'blog_id',
         'content',
-        'status',
     ];
 
     public function user()
