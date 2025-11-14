@@ -20,7 +20,7 @@ class BookingController extends Controller
         $user = auth('sanctum')->user();
         /** @var \App\Models\User $user */
 
-        if ($user->role === 'admin') {
+        if ($user->isAdmin()) {
             $bookings = Booking::with('room', 'user')->latest()->take(50)->get();
         } else {
             $bookings = $user->bookings()->with('room')->latest()->get();

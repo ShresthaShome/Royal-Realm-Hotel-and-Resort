@@ -6,6 +6,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\OTPController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
@@ -33,6 +34,10 @@ Route::get('/comments/{blog:slug}', [CommentController::class, 'index']);
 
 Route::get('/staff', [StaffController::class, 'index']);
 Route::get('/staff/@{user:username}', [StaffController::class, 'show']);
+
+Route::post('/otp/sendReset', [OTPController::class, 'sendReset']);
+Route::post('/otp/resetPassword', [OTPController::class, 'resetPassword']);
+
 
 Route::group(['middleware' => ['auth:sanctum']], function () {
   Route::get('/logout', [AuthController::class, 'logout']);
@@ -64,6 +69,9 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 
   Route::get('/notifications', [NotificationController::class, 'index']);
   Route::patch('/notifications/{notification}/read', [NotificationController::class, 'markAsRead']);
+
+  Route::post('/otp/send', [OTPController::class, 'send']);
+  Route::post('/otp/verify', [OTPController::class, 'verify']);
 });
 
 Route::middleware(['auth:sanctum', 'admin'])->group(function () {

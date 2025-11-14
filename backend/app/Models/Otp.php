@@ -13,6 +13,7 @@ class Otp extends Model
         'user_id',
         'code',
         'type',
+        'purpose',
         'expires_at',
         'used',
     ];

@@ -15,9 +15,10 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->string('code');
-            $table->enum('type', ['email_verification', 'phone_verification', 'password_reset']);
-            $table->timestamp('expires_at');
+            $table->enum('type', ['email', 'phone']);
+            $table->enum('purpose', ['verify', 'reset_password'])->default('verify');
             $table->boolean('used')->default(false);
+            $table->timestamp('expires_at');
             $table->timestamps();
         });
     }
