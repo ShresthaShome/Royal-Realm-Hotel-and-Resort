@@ -62,7 +62,7 @@ class RoomController extends Controller
                 $uploadedImages[] = $image->store('rooms', 'public');
             }
         }
-        $data['images'] = json_encode($uploadedImages);
+        $data['images'] = $uploadedImages;
 
         $room = Room::create($data);
 

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AmenityController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
@@ -20,6 +21,10 @@ Route::get('/amenities/{amenity}', [AmenityController::class, 'show']);
 
 Route::get('/{room:slug}/reviews', [ReviewController::class, 'roomReviews']);
 Route::get('/@{user:username}/reviews', [ReviewController::class, 'userReviews']);
+
+Route::get('/blogs/published', [BlogController::class, 'publishedBlogs']);
+Route::get('/blogs/{blog}', [BlogController::class, 'show']);
+Route::get('/@{user:username}/blogs', [BlogController::class, 'userBlogs']);
 
 Route::group(['middleware' => ['auth:sanctum']], function () {
   Route::get('/logout', [AuthController::class, 'logout']);
@@ -55,4 +60,9 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
   Route::post('/amenities', [AmenityController::class, 'store']);
   Route::patch('/amenities/{amenity}', [AmenityController::class, 'update']);
   Route::delete('/amenities/{amenity}', [AmenityController::class, 'destroy']);
+
+  Route::get('/blogs', [BlogController::class, 'index']);
+  Route::post('/blogs', [BlogController::class, 'store']);
+  Route::patch('/blogs/{blog}', [BlogController::class, 'update']);
+  Route::delete('/blogs/{blog}', [BlogController::class, 'destroy']);
 });
