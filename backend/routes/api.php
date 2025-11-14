@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\RoomController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,6 +17,9 @@ Route::get('/rooms/{room:slug}', [RoomController::class, 'show']);
 
 Route::get('/amenities', [AmenityController::class, 'index']);
 Route::get('/amenities/{amenity}', [AmenityController::class, 'show']);
+
+Route::get('/{room:slug}/reviews', [ReviewController::class, 'roomReviews']);
+Route::get('/@{user:username}/reviews', [ReviewController::class, 'userReviews']);
 
 Route::group(['middleware' => ['auth:sanctum']], function () {
   Route::get('/logout', [AuthController::class, 'logout']);
@@ -35,6 +39,11 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
   Route::post('/payments/{booking}', [PaymentController::class, 'store']);
   Route::patch('/payments/{payment}', [PaymentController::class, 'update']);
   Route::delete('/payments/{payment}', [PaymentController::class, 'destroy']);
+
+  Route::post('/{room:slug}/reviews', [ReviewController::class, 'store']);
+  Route::get('/reviews/{review}', [ReviewController::class, 'show']);
+  Route::patch('/reviews/{review}', [ReviewController::class, 'update']);
+  Route::delete('/reviews/{review}', [ReviewController::class, 'destroy']);
 });
 
 Route::middleware(['auth:sanctum', 'admin'])->group(function () {

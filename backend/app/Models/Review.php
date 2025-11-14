@@ -14,7 +14,6 @@ class Review extends Model
         'room_id',
         'rating',
         'comment',
-        'status',
     ];
 
     // Relationships
