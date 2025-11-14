@@ -9,6 +9,7 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\RoomController;
+use App\Http\Controllers\StaffController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/register', [AuthController::class, 'register']);
@@ -28,6 +29,9 @@ Route::get('/blogs/{blog}', [BlogController::class, 'show']);
 Route::get('/@{user:username}/blogs', [BlogController::class, 'userBlogs']);
 
 Route::get('/comments/{blog:slug}', [CommentController::class, 'index']);
+
+Route::get('/staff', [StaffController::class, 'index']);
+Route::get('/staff/@{user:username}', [StaffController::class, 'show']);
 
 Route::group(['middleware' => ['auth:sanctum']], function () {
   Route::get('/logout', [AuthController::class, 'logout']);
@@ -72,4 +76,8 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
   Route::post('/blogs', [BlogController::class, 'store']);
   Route::patch('/blogs/{blog}', [BlogController::class, 'update']);
   Route::delete('/blogs/{blog}', [BlogController::class, 'destroy']);
+
+  Route::post('/staffs', [StaffController::class, 'store']);
+  Route::patch('/staffs/@{user:username}', [StaffController::class, 'update']);
+  Route::delete('/staffs/@{user:username}', [StaffController::class, 'destroy']);
 });
