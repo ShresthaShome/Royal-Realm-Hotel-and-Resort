@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AmenityController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\PaymentController;
@@ -10,6 +11,12 @@ use Illuminate\Support\Facades\Route;
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
+Route::get('/rooms', [RoomController::class, 'index']);
+Route::get('/rooms/{room:slug}', [RoomController::class, 'show']);
+
+Route::get('/amenities', [AmenityController::class, 'index']);
+Route::get('/amenities/{amenity}', [AmenityController::class, 'show']);
+
 Route::group(['middleware' => ['auth:sanctum']], function () {
   Route::get('/logout', [AuthController::class, 'logout']);
 
@@ -17,8 +24,6 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
   Route::patch('/@{user:username}', [ProfileController::class, 'update']);
   Route::delete('/@{user:username}', [ProfileController::class, 'destroy']);
 
-  Route::get('/rooms', [RoomController::class, 'index']);
-  Route::get('/rooms/{room:slug}', [RoomController::class, 'show']);
 
   Route::get('/bookings', [BookingController::class, 'index']);
   Route::get('/bookings/{booking}', [BookingController::class, 'show']);
@@ -37,4 +42,8 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
   Route::patch('/rooms/{room:slug}', [RoomController::class, 'update']);
   Route::delete('/rooms/{room:slug}', [RoomController::class, 'destroy']);
   Route::get('/payments', [PaymentController::class, 'index']);
+
+  Route::post('/amenities', [AmenityController::class, 'store']);
+  Route::patch('/amenities/{amenity}', [AmenityController::class, 'update']);
+  Route::delete('/amenities/{amenity}', [AmenityController::class, 'destroy']);
 });
