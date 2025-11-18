@@ -41,7 +41,7 @@ Route::post('/otp/resetPassword', [OTPController::class, 'resetPassword']);
 
 Route::get('/galleries', [GalleryController::class, 'galleries']);
 Route::get('/gallery/{gallery}', [GalleryController::class, 'index']);
-Route::get('/gallery/image/{image}', [GalleryController::class, 'show']);
+Route::get('/gallery/image/{gallery}', [GalleryController::class, 'show']);
 
 Route::group(['middleware' => ['auth:sanctum']], function () {
   Route::get('/logout', [AuthController::class, 'logout']);
