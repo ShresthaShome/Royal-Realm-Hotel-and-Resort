@@ -93,4 +93,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Comment::class);
     }
+
+    public function gallery_images()
+    {
+        return $this->hasMany(Gallery::class);
+    }
 }

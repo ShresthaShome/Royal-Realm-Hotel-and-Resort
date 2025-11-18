@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\OTPController;
 use App\Http\Controllers\PaymentController;
@@ -38,6 +39,9 @@ Route::get('/staff/@{user:username}', [StaffController::class, 'show']);
 Route::post('/otp/sendReset', [OTPController::class, 'sendReset']);
 Route::post('/otp/resetPassword', [OTPController::class, 'resetPassword']);
 
+Route::get('/galleries', [GalleryController::class, 'galleries']);
+Route::get('/gallery/{gallery}', [GalleryController::class, 'index']);
+Route::get('/gallery/image/{image}', [GalleryController::class, 'show']);
 
 Route::group(['middleware' => ['auth:sanctum']], function () {
   Route::get('/logout', [AuthController::class, 'logout']);
@@ -94,4 +98,9 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
   Route::delete('/staffs/@{user:username}', [StaffController::class, 'destroy']);
 
   Route::delete('/notifications/{notification}', [NotificationController::class, 'destroy']);
+
+  Route::get('/gallery/user/{user}', [GalleryController::class, 'user_images']);
+  Route::post('/gallery', [GalleryController::class, 'store']);
+  Route::patch('/gallery/image/{image}', [GalleryController::class, 'update']);
+  Route::delete('/gallery/image/{image}', [GalleryController::class, 'destroy']);
 });

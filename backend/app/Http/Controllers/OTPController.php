@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Mail\SendOTP;
+use App\Models\Notification;
 use App\Models\User;
 use App\Models\OTP;
 use Illuminate\Http\Request;
@@ -86,6 +87,12 @@ class OTPController extends Controller
 
     $user->save();
 
+    Notification::create([
+      'user_id' => $user->id,
+      'type' => 'verification',
+      'message' => ucfirst($request->type) . ' verified successfully',
+    ]);
+
     return response()->json([
       'status' => true,
       'message' => ucfirst($request->type) . ' verified successfully',
@@ -144,6 +151,12 @@ class OTPController extends Controller
 
     $otp->used = true;
     $otp->save();
+
+    Notification::create([
+      'user_id' => $user->id,
+      'type' => 'password_reset',
+      'message' => 'Password reset successfully',
+    ]);
 
     $user->password = $request->password;
     $user->save();
