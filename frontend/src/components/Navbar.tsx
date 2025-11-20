@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, Search, UserRound, X } from "lucide-react"; // Added Menu and X icons
+import { Menu, Search, UserRound, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -50,7 +50,6 @@ export default function Navbar() {
 
       if (currentScroll > lastScrollRef.current && currentScroll > 150) {
         setHideNav(true);
-        setIsMenuOpen(false);
       } else {
         setHideNav(false);
       }
@@ -80,17 +79,17 @@ export default function Navbar() {
           : `hover:bg-white/90 hover:shadow-lg ${
               !scrolled
                 ? "bg-transparent text-white"
-                : "bg-white/50 shadow-lg text-black"
+                : "bg-white shadow-lg text-black"
             } ${hideNav ? "max-lg:-translate-y-full" : "translate-y-0"}`
       }`}
     >
       <div className="flex w-full lg:w-4/5 justify-between items-center px-4 lg:px-0">
         <Link href="/" className="order-2 lg:order-1 py-2 px-2 pt-4">
           <Image
-            src="/logo.png"
+            src="https://placehold.co/70x90"
             alt="Hotel Logo"
-            width={165}
-            height={45}
+            width={70}
+            height={90}
             unoptimized
           />
         </Link>
@@ -123,7 +122,7 @@ export default function Navbar() {
               placeholder="Search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="rounded-3xl h-9 p-5 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:bg-gray-300 outline-none bg-transparent pr-12 text-sm text-gray-800"
+              className="rounded-3xl border border-blue-500 h-9 p-5 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:bg-gray-300 outline-none bg-transparent pr-12 text-sm text-gray-800"
             />
             <Search className="absolute right-3 top-2.5 h-4 w-5 text-gray-800" />
           </div>
