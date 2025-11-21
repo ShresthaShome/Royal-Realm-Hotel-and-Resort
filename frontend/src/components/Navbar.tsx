@@ -128,7 +128,7 @@ export default function Navbar() {
                 pathname === link.href
                   ? `${
                       !scrolled
-                        ? "text-white group-hover:text-black"
+                        ? "text-black group-hover:text-black"
                         : "text-black"
                     } underline`
                   : "text-emerald-600"
@@ -201,8 +201,8 @@ export default function Navbar() {
       </div>
 
       <div
-        className={`lg:hidden fixed top-20 left-0 w-full bg-white shadow-lg transition-all duration-300 overflow-hidden ${
-          isMenuOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0"
+        className={`lg:hidden fixed top-30 left-0 w-full h-[calc(100vh-7rem)] bg-white shadow-lg transition-all duration-300 overflow-y-auto ${
+          isMenuOpen ? "opacity-100" : "opacity-0 hidden"
         } flex flex-col items-center py-4 px-4 space-y-4`}
       >
         {navLinks.map((link) => (

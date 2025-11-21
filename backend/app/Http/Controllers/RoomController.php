@@ -33,7 +33,7 @@ class RoomController extends Controller
 
         try {
             $data = $request->validate([
-                'room_number' => 'required|string|unique:rooms,room_number',
+                'room_number' => 'required|integer|unique:rooms,room_number',
                 'name' => 'required|string|max:255',
                 'description' => 'nullable|string',
                 'capacity' => 'integer|min:1|max:6',
@@ -111,7 +111,7 @@ class RoomController extends Controller
                 'description' => 'nullable|string',
                 'capacity' => 'integer|min:1',
                 'bed_count' => 'integer|min:1',
-                'room_type' => 'nullable|string|max:100',
+                'room_type' => 'nullable|integer|max:100',
                 'price_per_night' => 'numeric|min:0',
                 'status' => 'in:available,maintenance,unavailable',
                 'images.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:4096',
