@@ -1,46 +1,71 @@
 "use client";
 
+import axios from "axios";
 import { Menu, Search, UserRound, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import Cookies from "js-cookie";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
+
   const [hideNav, setHideNav] = useState(false);
-  const lastScrollRef = useRef(0);
-
   const [query, setQuery] = useState("");
-  // const router = useRouter();
-  // const lastPathRef = useRef(pathname);
-
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // useEffect(() => {
-  //   if (pathname !== "/search") {
-  //     lastPathRef.current = pathname;
-  //     setQuery("");
-  //   }
-  // }, [pathname]);
+  const lastScrollRef = useRef(0);
+  const lastPathRef = useRef(pathname);
 
-  // useEffect(() => {
-  //   const timer = setTimeout(() => {
-  //     const trimmed = query.trim();
+  const [username, setUsername] = useState<string | null>(null);
+  const [isLoadingUsername, setIsLoadingUsername] = useState(false);
 
-  //     if (trimmed === "") {
-  //       router.push(lastPathRef.current);
-  //     } else {
-  //       const target = `/search?q=${encodeURIComponent(trimmed)}`;
-  //       if (pathname !== target) {
-  //         router.push(target);
-  //       }
-  //     }
-  //   }, 300);
+  const token = Cookies.get("authToken") || null;
 
-  //   return () => clearTimeout(timer);
-  // }, [query, pathname, router]);
+  useEffect(() => {
+    setIsLoadingUsername(true);
+    const getUser = async () => {
+      try {
+        const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        setUsername(res.data.username || null);
+        console.log("Username:", res.data.username);
+      } catch (error) {
+        console.error("Error:", error);
+      } finally {
+        setIsLoadingUsername(false);
+      }
+    };
+    if (token) getUser();
+  }, [token]);
+
+  useEffect(() => {
+    if (pathname !== "/search") {
+      lastPathRef.current = pathname;
+      setQuery("");
+    }
+  }, [pathname]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const trimmed = query.trim();
+
+      if (trimmed === "") {
+        router.push(lastPathRef.current);
+      } else {
+        const target = `/search?q=${encodeURIComponent(trimmed)}`;
+        if (pathname !== target) {
+          router.push(target);
+        }
+      }
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [query, pathname, router]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -127,19 +152,37 @@ export default function Navbar() {
             <Search className="absolute right-3 top-2.5 h-4 w-5 text-gray-800" />
           </div>
 
-          <Link
-            href="/login"
-            className={`text-gray-800 hover:text-gray-900 flex gap-1 items-center justify-center text-sm font-medium ${
-              !scrolled ? "text-white group-hover:text-black" : "text-black"
-            } mt-2`}
-          >
-            <UserRound
-              className={`h-6 w-6 mb-2 text-gray-700 ${
+          {isLoadingUsername ? (
+            <></>
+          ) : username ? (
+            <Link
+              href={`/@${username}`}
+              className={`text-gray-800 hover:text-gray-900 flex gap-1 items-center justify-center text-sm font-medium ${
                 !scrolled ? "text-white group-hover:text-black" : "text-black"
-              }`}
-            />
-            Login
-          </Link>
+              } mt-2`}
+            >
+              <UserRound
+                className={`h-6 w-6 mb-2 text-gray-700 ${
+                  !scrolled ? "text-white group-hover:text-black" : "text-black"
+                }`}
+              />
+              {username}
+            </Link>
+          ) : (
+            <Link
+              href={"/login"}
+              className={`text-gray-800 hover:text-gray-900 flex gap-1 items-center justify-center text-sm font-medium ${
+                !scrolled ? "text-white group-hover:text-black" : "text-black"
+              } mt-2`}
+            >
+              <UserRound
+                className={`h-6 w-6 mb-2 text-gray-700 ${
+                  !scrolled ? "text-white group-hover:text-black" : "text-black"
+                }`}
+              />
+              Login
+            </Link>
+          )}
         </div>
 
         <button
@@ -175,13 +218,25 @@ export default function Navbar() {
           </Link>
         ))}
 
-        <Link
-          href="/login"
-          className="text-gray-800 flex gap-2 items-center px-2 text-lg font-medium border-b pb-4 w-full hover:text-red-500"
-          onClick={() => setIsMenuOpen(false)}
-        >
-          Login
-        </Link>
+        {isLoadingUsername ? (
+          <></>
+        ) : username ? (
+          <Link
+            href={`/@${username}`}
+            className="text-gray-800 flex gap-2 items-center px-2 text-lg font-medium border-b pb-4 w-full hover:text-red-500"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            {username}
+          </Link>
+        ) : (
+          <Link
+            href="/login"
+            className="text-gray-800 flex gap-2 items-center px-2 text-lg font-medium border-b pb-4 w-full hover:text-red-500"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Login
+          </Link>
+        )}
 
         <div className="relative w-4/5">
           <input

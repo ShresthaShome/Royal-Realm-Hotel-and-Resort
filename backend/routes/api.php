@@ -13,7 +13,10 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\StaffController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
+
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -44,6 +47,10 @@ Route::get('/gallery/{gallery}', [GalleryController::class, 'index']);
 Route::get('/gallery/image/{gallery}', [GalleryController::class, 'show']);
 
 Route::group(['middleware' => ['auth:sanctum']], function () {
+  Route::get('/user', function (Request $request) {
+      return $request->user();
+  });
+
   Route::get('/logout', [AuthController::class, 'logout']);
 
   Route::get('/@{user:username}', [ProfileController::class, 'show']);
