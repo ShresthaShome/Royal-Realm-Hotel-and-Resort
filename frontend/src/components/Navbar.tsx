@@ -41,6 +41,7 @@ export default function Navbar() {
       }
     };
     if (token) getUser();
+    else setIsLoadingUsername(false);
   }, [token]);
 
   useEffect(() => {
@@ -164,7 +165,7 @@ export default function Navbar() {
               <UserRound
                 className={`h-6 w-6 mb-2 text-gray-700 ${
                   !scrolled ? "text-white group-hover:text-black" : "text-black"
-                }`}
+                } mt-2`}
               />
               {username}
             </Link>
@@ -172,13 +173,13 @@ export default function Navbar() {
             <Link
               href={"/login"}
               className={`text-gray-800 hover:text-gray-900 flex gap-1 items-center justify-center text-sm font-medium ${
-                !scrolled ? "text-white group-hover:text-black" : "text-black"
-              } mt-2`}
+                !scrolled ? "group-hover:text-black" : "text-black"
+              }`}
             >
               <UserRound
                 className={`h-6 w-6 mb-2 text-gray-700 ${
-                  !scrolled ? "text-white group-hover:text-black" : "text-black"
-                }`}
+                  !scrolled ? "group-hover:text-black" : "text-black"
+                } mt-2`}
               />
               Login
             </Link>

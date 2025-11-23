@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-// import axios from "axios";
-import Link from "next/link";
-import { data } from "@/../temp/RoomData";
+import axios from "axios";
 import { CheckCircle, Clock, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
@@ -20,31 +18,30 @@ export interface Room {
   price_per_night: number;
   status: "available" | "unavailable" | "maintenance";
   images: string[];
-  amenities: { id: number; name: string }[];
+  amenities: { id: number; name: string; icon: string; description: string }[];
   created_at: string;
   updated_at: string;
 }
 
 export default function page() {
-  const [rooms, setRooms] = useState<Room[]>(data);
-  const [loading, setLoading] = useState(false);
+  const [rooms, setRooms] = useState<Room[] | null>(null);
+  const [loading, setLoading] = useState(true);
 
   const router = useRouter();
 
-  //   useEffect(() => {
-  //     const fetchRooms = async () => {
-  //       try {
-  //         const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/rooms`);
-  //         setRooms(res.data.rooms);
-  //         console.log(JSON.stringify(res.data.rooms));
-  //       } catch (err) {
-  //         console.error("Error fetching rooms:", err);
-  //       } finally {
-  //         setLoading(false);
-  //       }
-  //     };
-  //     // fetchRooms();
-  //   }, []);
+  useEffect(() => {
+    const fetchRooms = async () => {
+      try {
+        const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/rooms`);
+        setRooms(res.data.rooms);
+      } catch (err) {
+        console.error("Error fetching rooms:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchRooms();
+  }, []);
 
   if (loading) return <p className="text-center mt-10">Loading rooms...</p>;
 
@@ -54,10 +51,9 @@ export default function page() {
         Ullas Shome's Hotel <br /> Rooms & Suites
       </h1>
       <div className="my-8 px-6 lg:px-40 flex flex-col items-center gap-6 w-full max-w-400">
-        {rooms.map((room) => (
-          <Link
+        {rooms?.map((room) => (
+          <div
             key={room.id}
-            href={`/rooms/${room.slug}`}
             className="bg-gray-100 rounded-lg overflow-hidden shadow hover:shadow-lg transition p-8 w-full flex max-lg:flex-col lg:gap-8 lg:justify-center"
           >
             <img
@@ -111,13 +107,13 @@ export default function page() {
                   {room.bed_count} King Bed
                 </p>
 
-                <p className="text-gray-900 flex gap-3 items-center">
+                <p className="text-gray-900 flex gap-3 items-center capitalize">
                   {room.status === "available" ? (
-                    <CheckCircle className="w-4 h-4 text-green-500 mt-1" />
+                    <CheckCircle className="w-4 h-4 text-green-500 mt-0.5" />
                   ) : room.status === "unavailable" ? (
-                    <XCircle className="w-4 h-4 text-red-500 mt-1" />
+                    <XCircle className="w-4 h-4 text-red-500 mt-0.5" />
                   ) : (
-                    <Clock className="w-4 h-4 text-yellow-500 mt-1" />
+                    <Clock className="w-4 h-4 text-yellow-500 mt-0.5" />
                   )}
                   {room.status}
                 </p>
@@ -139,7 +135,7 @@ export default function page() {
                 </Button>
               </div>
             </div>
-          </Link>
+          </div>
         ))}
       </div>
     </main>

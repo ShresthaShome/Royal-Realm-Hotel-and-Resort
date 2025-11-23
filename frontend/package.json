@@ -14,6 +14,7 @@
     "axios": "^1.13.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "embla-carousel-react": "^8.6.0",
     "framer-motion": "^12.23.24",
     "js-cookie": "^3.0.5",
     "lucide-react": "^0.554.0",
@@ -22,6 +23,7 @@
     "react-dom": "19.2.0",
     "react-hot-toast": "^2.6.0",
     "sweetalert2": "^11.26.3",
+    "swiper": "^12.0.3",
     "tailwind-merge": "^3.4.0",
     "tailwindcss-animate": "^1.0.7"
   },

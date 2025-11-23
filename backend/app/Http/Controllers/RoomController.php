@@ -89,6 +89,8 @@ class RoomController extends Controller
             ], 404);
         }
 
+    	$room->load('amenities');
+
         return response()->json([
             'status' => true,
             'message' => 'Room details fetched',
