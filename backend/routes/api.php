@@ -48,7 +48,7 @@ Route::get('/gallery/image/{gallery}', [GalleryController::class, 'show']);
 
 Route::group(['middleware' => ['auth:sanctum']], function () {
   Route::get('/user', function (Request $request) {
-      return $request->user();
+    return $request->user();
   });
 
   Route::get('/logout', [AuthController::class, 'logout']);
@@ -60,6 +60,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 
   Route::get('/bookings', [BookingController::class, 'index']);
   Route::get('/bookings/{booking}', [BookingController::class, 'show']);
+  Route::get('/bookings/room/{room:slug}', [BookingController::class, 'bookedDates']);
   Route::post('/bookings', [BookingController::class, 'store']);
   Route::patch('/bookings/{booking}', [BookingController::class, 'update']);
   Route::delete('/bookings/{booking}', [BookingController::class, 'destroy']);

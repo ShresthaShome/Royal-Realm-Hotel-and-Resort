@@ -1,7 +1,7 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { appHook } from "@/context/AppProvider";
@@ -12,10 +12,14 @@ export default function page() {
   const router = useRouter();
   const { login } = appHook();
 
+  const redirect = useSearchParams().get("redirect") || "/";
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
     await login(emailOrUserOrPhone, password);
+
+    router.push(redirect);
   };
 
   return (

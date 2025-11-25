@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
+// import Navbar from "@/components/Navbar";
 // import Footer from "@/components/Footer";
 // import ScrollToTopButton from "@/components/ScrollToTopButton";
 import { Toaster } from "react-hot-toast";
@@ -21,7 +21,7 @@ export default function RootLayout({
       <body className="pt-30">
         <AppProvider>
           <Toaster />
-          <Navbar />
+          {/* <Navbar /> */}
           {children}
           {/* <Footer /> */}
           {/* <ScrollToTopButton /> */}

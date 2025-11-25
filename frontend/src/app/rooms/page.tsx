@@ -5,6 +5,7 @@ import axios from "axios";
 import { CheckCircle, Clock, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
+import Loader from "../loading";
 
 export interface Room {
   id: number;
@@ -43,7 +44,7 @@ export default function page() {
     fetchRooms();
   }, []);
 
-  if (loading) return <p className="text-center mt-10">Loading rooms...</p>;
+  if (loading) return <Loader />;
 
   return (
     <main className="container mx-auto p-4 bg-linear-to-br bg-emerald-200 via-red-100 to-indigo-200 w-full">
@@ -123,6 +124,7 @@ export default function page() {
                 <Button
                   onClick={() => router.push(`/book/${room.slug}`)}
                   className="max-lg:w-full min-w-40 max-w-80 h-13 bg-emerald-400 hover:bg-indigo-400 cursor-pointer font-bold text-md"
+                  disabled={room.status === "maintenance"}
                 >
                   Book Now
                 </Button>

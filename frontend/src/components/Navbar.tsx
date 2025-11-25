@@ -24,6 +24,7 @@ export default function Navbar() {
   const [isLoadingUsername, setIsLoadingUsername] = useState(false);
 
   const token = Cookies.get("authToken") || null;
+  const usernameCookie = Cookies.get("username") || null;
 
   useEffect(() => {
     setIsLoadingUsername(true);
@@ -32,41 +33,50 @@ export default function Navbar() {
         const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user`, {
           headers: { Authorization: `Bearer ${token}` },
         });
+
         setUsername(res.data.username || null);
-        console.log("Username:", res.data.username);
+        Cookies.set("username", res.data.username || null);
       } catch (error) {
         console.error("Error:", error);
       } finally {
         setIsLoadingUsername(false);
       }
     };
-    if (token) getUser();
-    else setIsLoadingUsername(false);
+
+    if (usernameCookie) setUsername(usernameCookie);
+
+    if (token && !usernameCookie) getUser();
+    else {
+      if (username) setUsername(username);
+      setIsLoadingUsername(false);
+    }
   }, [token]);
 
-  useEffect(() => {
-    if (pathname !== "/search") {
-      lastPathRef.current = pathname;
-      setQuery("");
-    }
-  }, [pathname]);
+  // useEffect(() => {
+  //   if (pathname !== "/search") {
+  //     lastPathRef.current = pathname;
+  //     setQuery("");
+  //   }
+  // }, [pathname]);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      const trimmed = query.trim();
+  // useEffect(() => {
+  //   if (!lastPathRef.current) return;
 
-      if (trimmed === "") {
-        router.push(lastPathRef.current);
-      } else {
-        const target = `/search?q=${encodeURIComponent(trimmed)}`;
-        if (pathname !== target) {
-          router.push(target);
-        }
-      }
-    }, 300);
+  //   const timer = setTimeout(() => {
+  //     const trimmed = query.trim();
 
-    return () => clearTimeout(timer);
-  }, [query, pathname, router]);
+  //     if (trimmed === "" && pathname !== lastPathRef.current) {
+  //       router.push(lastPathRef.current);
+  //     } else {
+  //       const target = `/search?q=${encodeURIComponent(trimmed)}`;
+  //       if (pathname !== target) {
+  //         router.push(target);
+  //       }
+  //     }
+  //   }, 300);
+
+  //   return () => clearTimeout(timer);
+  // }, [query, pathname, router]);
 
   useEffect(() => {
     const handleScroll = () => {

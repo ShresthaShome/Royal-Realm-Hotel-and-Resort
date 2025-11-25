@@ -81,7 +81,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
         Cookies.set("authToken", token, { expires: 7 });
         setAuthToken(token);
         toast.success("Login successful!");
-        router.push("/");
       } else {
         toast.error(response.data.message || "Login failed!");
       }
