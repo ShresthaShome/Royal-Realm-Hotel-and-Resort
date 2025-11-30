@@ -20,6 +20,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
 import { Pagination, Autoplay } from "swiper/modules";
+import ReviewSection from "@/components/Reviews";
 
 interface StatusPillProps {
   status: "available" | "booked" | "maintenance";
@@ -122,11 +123,12 @@ export default function page() {
   } = room;
 
   const getImageUrl = (img: string) => {
-    console.log(img);
     return img.startsWith("http")
       ? img
       : `${process.env.NEXT_PUBLIC_IMAGE_URL}/${img}`;
   };
+
+  const Reviews = () => <ReviewSection slug={slug as string} />;
 
   return (
     <main className="bg-linear-to-br bg-emerald-200 via-red-100 to-indigo-200 w-full mx-auto px-4 py-16 lg:px-32">
@@ -193,6 +195,10 @@ export default function page() {
               color="text-cyan-600"
             />
           </div>
+
+          <div className="max-lg:hidden">
+            <Reviews />
+          </div>
         </div>
 
         <div className="mt-8 lg:mt-0 lg:w-1/3">
@@ -230,6 +236,10 @@ export default function page() {
             </button>
           </div>
         </div>
+      </div>
+
+      <div className="lg:hidden">
+        <Reviews />
       </div>
     </main>
   );

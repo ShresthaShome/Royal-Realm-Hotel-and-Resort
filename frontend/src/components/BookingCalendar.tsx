@@ -70,8 +70,6 @@ export default function BookingCalendar({
         const disabled: Date[] = [];
 
         mapped.forEach((b: any) => {
-          console.log(b);
-
           let d = new Date(b.from!);
           const end = new Date(b.to!);
 

@@ -77,8 +77,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       });
 
       if (response.data.status) {
-        const token = response.data.token;
+        const { token, username } = response.data;
         Cookies.set("authToken", token, { expires: 7 });
+        Cookies.set("username", username, { expires: 7 });
         setAuthToken(token);
         toast.success("Login successful!");
       } else {
@@ -111,6 +112,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (response.data.status) {
         const token = response.data.token;
         Cookies.set("authToken", token, { expires: 7 });
+        Cookies.set("username", email.split("@")[0], { expires: 7 });
         setAuthToken(token);
         toast.success("Registration successful!");
         router.push("/");

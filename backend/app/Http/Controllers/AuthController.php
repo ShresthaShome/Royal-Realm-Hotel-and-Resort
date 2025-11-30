@@ -70,6 +70,7 @@ class AuthController extends Controller
             'status' => true,
             'message' => 'User logged in successfully',
             'token' => $token,
+            'username' => $user->username,
         ]);
     }
 
