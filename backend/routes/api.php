@@ -13,6 +13,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\StaffController;
+use App\Http\Controllers\StripeWebhookController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -45,6 +46,8 @@ Route::post('/otp/resetPassword', [OTPController::class, 'resetPassword']);
 Route::get('/galleries', [GalleryController::class, 'galleries']);
 Route::get('/gallery/{gallery}', [GalleryController::class, 'index']);
 Route::get('/gallery/image/{gallery}', [GalleryController::class, 'show']);
+
+Route::post('/stripe/webhook', [StripeWebhookController::class, 'handleWebhook']);
 
 Route::group(['middleware' => ['auth:sanctum']], function () {
   Route::get('/user', function (Request $request) {

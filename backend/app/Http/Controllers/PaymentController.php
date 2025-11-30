@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Booking;
-use App\Models\Notification;
 use App\Models\Payment;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
+use Stripe\Checkout\Session;
+use Stripe\Stripe;
 
 class PaymentController extends Controller
 {
@@ -34,49 +36,84 @@ class PaymentController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request, Booking $booking)
+    public function createStripeSession(Request $request, Booking $booking)
     {
         $user = auth('sanctum')->user();
 
-        if ($booking->user_id !== $user->id && $user->role !== 'admin') {
-            return response()->json([
-                'status' => false,
-                'message' => 'Unauthorized',
-            ], 403);
+        // 1. Authorization check
+        if ($booking->user_id !== $user->id) {
+            return response()->json(['status' => false, 'message' => 'Unauthorized or invalid booking.'], 403);
         }
+
+        // 2. Initial validation: The booking must have a calculated total amount
+        if ($booking->total_price <= 0) {
+            return response()->json(['status' => false, 'message' => 'Booking amount is invalid.'], 400);
+        }
+
+        // 3. Initialize Stripe
+        Stripe::setApiKey(config('services.stripe.secret'));
+
+        // Convert to cents (Stripe uses the smallest currency unit)
+        $amountInCents = round($booking->total_amount * 100);
 
         try {
-            $data = $request->validate([
-                'amount' => 'required|numeric|min:0.01',
-                'payment_method' => 'required|string|max:50',
-                'transaction_id' => 'nullable|string|max:100',
-                'details' => 'nullable|string',
-                'status' => 'nullable|string|in:pending,completed,failed',
+            // 4. Create the Stripe Checkout Session
+            $session = Session::create([
+                'payment_method_types' => ['card'],
+                'line_items' => [
+                    [
+                        'price_data' => [
+                            'currency' => 'bdt',
+                            'unit_amount' => $amountInCents,
+                            'product_data' => [
+                                'name' => 'Booking for ' . $booking->room->name,
+                                'description' => 'Dates: ' . $booking->check_in . ' to ' . $booking->check_out,
+                                'images' => [config('app.url') . '/storage/' . $booking->room->image],
+                            ],
+                        ],
+                        'quantity' => 1,
+                    ],
+                ],
+                'mode' => 'payment',
+                // 5. Success and Cancel URLs should redirect back to your Next.js app
+                'success_url' => config('app.url') . "/payment/success?session_id={CHECKOUT_SESSION_ID}",
+                'cancel_url' => config('app.url') . "/booking/{$booking->id}?status=cancelled",
+
+                // 6. Pass booking ID as metadata for later lookup in the webhook
+                'metadata' => [
+                    'booking_id' => $booking->id,
+                    'user_id' => $user->id,
+                ],
             ]);
-        } catch (ValidationException $e) {
+
+            // 7. Store a PENDING payment record *before* redirection
+            // This links the Stripe Session ID to your booking record.
+            Payment::create([
+                'booking_id' => $booking->id,
+                'amount' => $booking->total_amount,
+                'status' => 'pending',
+                'payment_method' => 'stripe',
+                'transaction_id' => $session->id, // Use Session ID as transaction ID initially
+            ]);
+
+
             return response()->json([
-                'status' => false,
-                'message' => 'Validation Error',
+                'status' => true,
+                'message' => 'Stripe session created',
+                'session_id' => $session->id,
+                'checkout_url' => $session->url,
             ]);
+        } catch (\Exception $e) {
+            Log::error("Stripe Session Creation Failed: " . $e->getMessage());
+            return response()->json(['status' => false, 'message' => 'Payment initiation failed.'], 500);
         }
-
-        $payment = Payment::create(array_merge($data, [
-            'booking_id' => $booking->id,
-            'status' => $data['status'] ?? 'pending',
-        ]));
-
-        Notification::create([
-            'user_id' => $booking->user_id,
-            'title' => 'Booking Created',
-            'message' => "Payment of {$payment->amount} for booking #{$booking->id} has been completed successfully.",
-        ]);
-
-        return response()->json([
-            'status' => true,
-            'message' => 'Payment created successfully',
-            'payment' => $payment,
-        ]);
     }
+
+        // Notification::create([
+        //     'user_id' => $booking->user_id,
+        //     'title' => 'Booking Created',
+        //     'message' => "Payment of {$payment->amount} for booking #{$booking->id} has been completed successfully.",
+        // ]);
 
     /**
      * Display the specified resource.

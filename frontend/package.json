@@ -24,6 +24,7 @@
     "react-day-picker": "^9.11.2",
     "react-dom": "19.2.0",
     "react-hot-toast": "^2.6.0",
+    "stripe": "^20.0.0",
     "sweetalert2": "^11.26.3",
     "swiper": "^12.0.3",
     "tailwind-merge": "^3.4.0",
