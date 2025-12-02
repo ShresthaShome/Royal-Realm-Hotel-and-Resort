@@ -6,21 +6,7 @@ import Cookies from "js-cookie";
 import { toast } from "react-hot-toast";
 import { Star } from "lucide-react";
 import Link from "next/link";
-
-interface User {
-  id: number;
-  username: string;
-  name: string;
-}
-
-interface Review {
-  id: number;
-  user: User;
-  rating: number;
-  comment: string;
-  created_at: string;
-  updated_at: string;
-}
+import { type Review } from "@/types/app";
 
 function ReviewForm({
   myRating,
@@ -72,23 +58,31 @@ function ReviewForm({
   );
 }
 
-export default function ReviewSection({ slug }: { slug: string }) {
+export default function ReviewSection({
+  slug,
+  reviews: reviewsArg,
+}: {
+  slug: string;
+  reviews: Review[];
+}) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-  const [reviews, setReviews] = useState<Review[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [reviews, setReviews] = useState<Review[]>(reviewsArg || []);
+  const [loading, setLoading] = useState(false);
 
   const [myRating, setMyRating] = useState(0);
   const [myComment, setMyComment] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const [userReviewExists, setUserReviewExists] = useState(false);
-  const [isEditingReview, setIsEditingReview] = useState(false);
-
   const token = Cookies.get("authToken");
   const username = Cookies.get("username");
 
+  const [userReviewExists, setUserReviewExists] = useState(
+    reviews.find((r: Review) => r.user.username === username) || false
+  );
+  const [isEditingReview, setIsEditingReview] = useState(false);
+
   const loadReviews = async () => {
+    setLoading(true);
     try {
       const res = await axios.get(`${API_URL}/${slug}/reviews`);
       setReviews(res.data.reviews || []);
@@ -105,10 +99,6 @@ export default function ReviewSection({ slug }: { slug: string }) {
       setLoading(false);
     }
   };
-
-  useEffect(() => {
-    loadReviews();
-  }, [slug]);
 
   const submitReview = async (id?: number) => {
     if (!token) {
@@ -167,7 +157,7 @@ export default function ReviewSection({ slug }: { slug: string }) {
 
   return (
     <section className="mt-10 bg-white shadow-lg p-6 rounded-xl">
-      <h2 className="text-2xl font-semibold mb-4">Guest Reviews</h2>
+      <h2 className="text-2xl font-semibold mb-4">Guest Reviews </h2>
 
       <div className="space-y-4">
         {reviews.length === 0 ? (
@@ -181,7 +171,7 @@ export default function ReviewSection({ slug }: { slug: string }) {
               <div className="flex justify-between">
                 <div className="flex gap-4 items-center">
                   <Link
-                    href={`/@${r.user.username}`}
+                    href={`/user/@${r.user.username}`}
                     className="font-semibold text-black"
                   >
                     {r.user.name}
@@ -213,7 +203,9 @@ export default function ReviewSection({ slug }: { slug: string }) {
                   )}
                 </div>
 
-                {renderStars(r.rating)}
+                {username === r.user.username
+                  ? !isEditingReview && renderStars(r.rating)
+                  : renderStars(r.rating)}
               </div>
 
               {username === r.user.username && isEditingReview ? (

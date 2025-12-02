@@ -14,7 +14,7 @@ class AuthController extends Controller
         try {
             $data = $request->validate([
                 'name' => 'required|string|max:255',
-                'username' => 'required|string|max:25|unique:users,username',
+                'username' => 'required|string|min:4|max:25|unique:users,username',
                 'phone' => 'required|string|max:20|unique:users,phone',
                 'email' => 'required|email|max:255|unique:users,email',
                 'password' => 'required|string|min:8|max:100|confirmed',

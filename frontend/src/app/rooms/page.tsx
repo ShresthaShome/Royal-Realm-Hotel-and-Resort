@@ -6,23 +6,7 @@ import { CheckCircle, Clock, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import Loader from "../loading";
-
-export interface Room {
-  id: number;
-  room_number: number;
-  name: string;
-  slug: string;
-  description: string;
-  capacity: number;
-  bed_count: number;
-  room_type: string;
-  price_per_night: number;
-  status: "available" | "unavailable" | "maintenance";
-  images: string[];
-  amenities: { id: number; name: string; icon: string; description: string }[];
-  created_at: string;
-  updated_at: string;
-}
+import { type Room } from "@/types/app";
 
 export default function page() {
   const [rooms, setRooms] = useState<Room[] | null>(null);

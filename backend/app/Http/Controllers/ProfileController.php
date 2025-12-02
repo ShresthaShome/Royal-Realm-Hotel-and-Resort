@@ -47,7 +47,7 @@ class ProfileController extends Controller
         try {
             $data = $request->validate([
                 'name' => 'string|max:255',
-                'username' => 'string|max:25|unique:users,username,' . $user->id,
+                'username' => 'string|min:4|max:25|unique:users,username,' . $user->id,
                 'phone' => 'string|max:20|unique:users,phone,' . $user->id,
                 'email' => 'email|max:255|unique:users,email,' . $user->id,
                 'password' => 'string|min:8|max:100|confirmed',
@@ -58,7 +58,7 @@ class ProfileController extends Controller
         } catch (ValidationException $e) {
             return response()->json([
                 'status' => false,
-                'message' => 'Validation Error',
+                'message' => 'Validation Error' . $e->getMessage(),
             ]);
         }
 
@@ -74,7 +74,7 @@ class ProfileController extends Controller
             } catch (Exception $e) {
                 return response()->json([
                     'status' => false,
-                    'message' => 'Failed to upload profile picture',
+                    'message' => 'Failed to upload profile picture' . $e->getMessage(),
                 ], 500);
             }
         }
@@ -106,8 +106,9 @@ class ProfileController extends Controller
         }
 
         $user->fill(
-            array_diff_key($data, array_flip(['password', 'email', 'profile_picture', 'phone', 'email_verified_at', 'phone_verified_at']))
+            array_diff_key($data, array_flip(['password', 'email', 'phone', 'email_verified_at', 'phone_verified_at']))
         );
+
 
         $user->save();
 

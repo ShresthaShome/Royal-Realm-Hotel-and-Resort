@@ -22,6 +22,8 @@ use Illuminate\Support\Facades\Route;
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
+Route::get('/@{user:username}', [ProfileController::class, 'show']);
+
 Route::get('/rooms', [RoomController::class, 'index']);
 Route::get('/rooms/{room:slug}', [RoomController::class, 'show']);
 
@@ -56,7 +58,6 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 
   Route::get('/logout', [AuthController::class, 'logout']);
 
-  Route::get('/@{user:username}', [ProfileController::class, 'show']);
   Route::patch('/@{user:username}', [ProfileController::class, 'update']);
   Route::delete('/@{user:username}', [ProfileController::class, 'destroy']);
 

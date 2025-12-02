@@ -89,7 +89,7 @@ class RoomController extends Controller
             ], 404);
         }
 
-    	$room->load('amenities');
+    	$room->load('amenities', 'reviews.user');
 
         return response()->json([
             'status' => true,

@@ -12,7 +12,6 @@ import {
   Home,
   Tag,
 } from "lucide-react";
-import { type Room } from "../page";
 import { getAmenityIcon } from "@/lib/getAmenityIcon";
 import axios from "axios";
 import Loader from "@/app/loading";
@@ -21,6 +20,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 import { Pagination, Autoplay } from "swiper/modules";
 import ReviewSection from "@/components/Reviews";
+import { type Room } from "@/types/app";
 
 interface StatusPillProps {
   status: "available" | "booked" | "maintenance";
@@ -56,7 +56,6 @@ export default function page() {
 
   const fetchRoom = useCallback(async () => {
     if (typeof slug !== "string" || !slug) {
-      setLoading(false);
       router.push("/404");
       return;
     }
@@ -86,28 +85,28 @@ export default function page() {
     fetchRoom();
   }, [fetchRoom]);
 
-  const statusMessage = loading ? (
-    <Loader />
-  ) : (
-    <main>
-      <span className="text-red-500">
-        <XCircle className="inline w-5 h-5 mr-2 align-text-bottom" />
-        Room not found or data error.
-      </span>
-      <button
-        onClick={() => router.push("/rooms")}
-        className="mt-4 text-sm text-blue-600 hover:underline"
-      >
-        Go to all rooms
-      </button>
-    </main>
-  );
-
-  if (loading || !room) {
+  if (loading) {
     return (
-      <div className="w-full h-[70vh] flex flex-col justify-center items-center text-xl">
-        {statusMessage}
+      <div className="w-full h-[70vh] flex justify-center items-center">
+        <Loader />
       </div>
+    );
+  }
+
+  if (!room) {
+    return (
+      <main className="w-full h-[70vh] flex flex-col justify-center items-center">
+        <span className="text-red-500">
+          <XCircle className="inline w-5 h-5 mr-2" />
+          Room not found or data error.
+        </span>
+        <button
+          onClick={() => router.push("/rooms")}
+          className="mt-4 text-sm text-blue-600 hover:underline"
+        >
+          Go to all rooms
+        </button>
+      </main>
     );
   }
 
@@ -128,8 +127,6 @@ export default function page() {
       : `${process.env.NEXT_PUBLIC_IMAGE_URL}/${img}`;
   };
 
-  const Reviews = () => <ReviewSection slug={slug as string} />;
-
   return (
     <main className="bg-linear-to-br bg-emerald-200 via-red-100 to-indigo-200 w-full mx-auto px-4 py-16 lg:px-32">
       <div className="flex flex-col lg:flex-row lg:gap-8">
@@ -145,7 +142,7 @@ export default function page() {
                 pagination={{ clickable: true }}
                 autoplay={{ delay: 3000 }}
                 loop
-                className="w-full h-auto lg:h-150"
+                className="w-full h-auto min-h-10 lg:h-150"
               >
                 {images.map((img: string, index: number) => (
                   <SwiperSlide key={index}>
@@ -197,7 +194,7 @@ export default function page() {
           </div>
 
           <div className="max-lg:hidden">
-            <Reviews />
+            <ReviewSection slug={slug as string} reviews={room.reviews ?? []} />
           </div>
         </div>
 
@@ -239,7 +236,7 @@ export default function page() {
       </div>
 
       <div className="lg:hidden">
-        <Reviews />
+        <ReviewSection slug={slug as string} reviews={room.reviews ?? []} />
       </div>
     </main>
   );
