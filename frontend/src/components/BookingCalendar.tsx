@@ -7,13 +7,15 @@ import axios from "axios";
 import toast from "react-hot-toast";
 import "react-day-picker/style.css";
 import Cookies from "js-cookie";
+import { Booking } from "@/types/app";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 interface BookingCalendarProps {
   roomSlug: string;
   pricePerNight?: number;
-  onSelect: (range: DateRange | undefined, nights: number) => void;
+  onSelect: (range: DateRange | undefined) => void;
+  bookingId?: number;
 }
 
 function getNextAvailableDate(startDate: Date, disabledDates: Date[]): Date {
@@ -36,6 +38,7 @@ export default function BookingCalendar({
   roomSlug,
   pricePerNight = 0,
   onSelect,
+  bookingId,
 }: BookingCalendarProps) {
   const [range, setRange] = useState<DateRange | undefined>({
     from: new Date(),
@@ -60,7 +63,10 @@ export default function BookingCalendar({
 
         if (!res.data.booked) return;
 
-        const mapped = res.data.booked.map((b: any) => ({
+        let bookings = res.data.booked as Booking[];
+        if (bookingId) bookings = bookings.filter((x) => x.id !== bookingId);
+
+        const mapped = bookings.map((b: any) => ({
           from: new Date(b.check_in),
           to: new Date(b.check_out),
         }));
@@ -98,8 +104,7 @@ export default function BookingCalendar({
   }, [roomSlug]);
 
   useEffect(() => {
-    const nights = calculateNights(range);
-    onSelect(range, nights);
+    onSelect(range);
   }, [range]);
 
   return (

@@ -46,10 +46,8 @@ export interface Room {
 
 export interface Booking {
   id: number;
-  room: {
-    name: string;
-    room_number: string;
-  };
+  room?: Room;
+  room_id: number;
   check_in: string;
   check_out: string;
   status: string;

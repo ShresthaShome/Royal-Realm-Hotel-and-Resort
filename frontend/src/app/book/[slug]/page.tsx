@@ -7,7 +7,7 @@ import Cookies from "js-cookie";
 import toast from "react-hot-toast";
 import Loader from "@/app/loading";
 import BookingCalendar from "@/components/BookingCalendar";
-import { type Room } from "@/app/rooms/page";
+import { type Room } from "@/types/app";
 import { differenceInDays } from "date-fns";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -19,7 +19,6 @@ export default function BookingPage() {
   const [user, setUser] = useState<any | null>(null);
   const [room, setRoom] = useState<Room | null>(null);
   const [range, setRange] = useState<any>(undefined);
-  const [nights, setNights] = useState(0);
   const [adults, setAdults] = useState(1);
   const [children, setChildren] = useState(0);
   const [bookingLoading, setBookingLoading] = useState(false);
@@ -132,9 +131,8 @@ export default function BookingPage() {
         <BookingCalendar
           roomSlug={slug}
           pricePerNight={room?.price_per_night}
-          onSelect={(r, n) => {
+          onSelect={(r) => {
             setRange(r);
-            setNights(n);
           }}
         />
 

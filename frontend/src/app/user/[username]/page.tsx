@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, useMemo, useRef } from "react";
-// Removed Next.js routing hooks causing the error
 import { useParams, useRouter } from "next/navigation";
 import axios from "axios";
 import Cookies from "js-cookie";
@@ -12,7 +11,7 @@ import NotFound from "@/app/not-found";
 import { Camera } from "lucide-react";
 import Link from "next/link";
 
-export default function UserProfilePage() {
+export default function page() {
   const params = useParams();
   const rawUsernameSegment = Array.isArray(params.username)
     ? params.username[0]
@@ -53,8 +52,8 @@ export default function UserProfilePage() {
   const token = useMemo(() => Cookies.get("authToken") || "mock_token", []);
 
   const isProfileOwner = useMemo(() => {
-    return user && username && user.username === username;
-  }, [user, username]) as boolean;
+    return initUser && username && initUser.username === username;
+  }, [initUser, username]) as boolean;
 
   const fetchProfileData = async () => {
     setLoading(true);
@@ -76,8 +75,6 @@ export default function UserProfilePage() {
         setLoading(false);
         return;
       }
-
-      console.log(profileData);
 
       setInitUser(profileData);
       setUser(profileData);
@@ -113,7 +110,13 @@ export default function UserProfilePage() {
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+
     if (file) {
+      if (file.size >= 4096 * 1024) {
+        toast.error("Please select an image under 4MB");
+        return;
+      }
+
       setSelectedFile(file);
 
       const reader = new FileReader();
@@ -139,9 +142,13 @@ export default function UserProfilePage() {
         ...user,
       } as any;
 
+      delete userData["profile_picture"];
+
       if (password.new || password.confirm)
-        if (password.new !== password.confirm && password.new.length < 8)
+        if (password.new !== password.confirm)
           return toast.error("Passwords do not match.");
+        else if (password.new.length < 8)
+          return toast.error("Password must be at least 8 characters.");
         else
           userData = {
             ...userData,
@@ -166,10 +173,9 @@ export default function UserProfilePage() {
         }
       );
 
-      if (!res.status) return toast.error("Something went wrong.");
+      if (!res.data.status) return toast.error("Profile data is wrong.");
 
-      if (res.status && res.data.user.username !== username) {
-        Cookies.remove("username");
+      if (res.data.status && res.data.user.username !== username) {
         Cookies.set("username", res.data.user.username);
         setUsername(res.data.user.username);
       }
@@ -182,7 +188,6 @@ export default function UserProfilePage() {
         return router.push(`/user/@${res.data.user.username}`);
       router.refresh();
     } catch (err) {
-      console.error(err);
       toast.error("Failed to update profile.");
     } finally {
       setLoading(false);
@@ -197,9 +202,54 @@ export default function UserProfilePage() {
 
   if (!user) {
     return (
-      <p className="text-center mt-20 text-red-500 text-xl font-semibold">
-        User @{profileUsername} not found.
-      </p>
+      <div className="max-w-md w-full p-8 bg-white shadow-2xl rounded-xl border border-yellow-300 transform mx-auto">
+        <div className="flex justify-center mb-6">
+          <svg
+            className="w-12 h-12 text-yellow-500"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+            ></path>
+          </svg>
+        </div>
+
+        <h2 className="text-3xl font-extrabold text-center text-gray-900 mb-2">
+          User Not Found
+        </h2>
+
+        <p className="text-center text-lg text-gray-600 mb-6">
+          We couldn't load your profile or booking history at this moment. This
+          may or may not be due to an issue on our server. It might be because
+          the person you're looking for doesn't exist. In that case please look
+          for a different user.
+        </p>
+
+        <div className="p-4 bg-yellow-50 rounded-lg text-sm text-yellow-800 border border-yellow-200 mb-6">
+          <p className="font-semibold mb-1">
+            Status Code: 404 (Person Not Found)
+          </p>
+          <p>
+            Please wait a few minutes and try clicking the button below to
+            reload the page. Or go to home page.
+          </p>
+        </div>
+
+        <div className="flex justify-center">
+          <button
+            onClick={() => window.location.reload()}
+            className="w-full sm:w-auto px-6 py-3 text-lg font-bold text-white bg-indigo-600 rounded-xl shadow-lg hover:bg-indigo-700 transition duration-150 transform hover:scale-[1.03] focus:outline-none focus:ring-4 focus:ring-indigo-300 cursor-pointer"
+          >
+            Refresh Page
+          </button>
+        </div>
+      </div>
     );
   }
 
@@ -275,6 +325,7 @@ export default function UserProfilePage() {
                   >
                     <Camera className="w-8 h-8" />
                   </button>
+
                   <input
                     type="file"
                     accept="image/*"
@@ -290,9 +341,11 @@ export default function UserProfilePage() {
                 <h2 className="text-2xl font-semibold text-gray-800">
                   {initUser?.name}
                 </h2>
+
                 <h3 className="pt-2 text-md font-semibold text-gray-400">
                   @{initUser?.username}
                 </h3>
+
                 {initUser?.role && (
                   <span className="mt-2 inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider rounded-full bg-blue-100 text-blue-800">
                     {initUser?.role}
@@ -424,7 +477,7 @@ export default function UserProfilePage() {
                     <button
                       onClick={handleSave}
                       disabled={loading}
-                      className="px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 transition duration-200 disabled:bg-gray-400"
+                      className="px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 transition duration-200 disabled:bg-gray-400 cursor-pointer"
                     >
                       {loading ? "Saving..." : "Save Changes"}
                     </button>
@@ -435,7 +488,7 @@ export default function UserProfilePage() {
                         setUser(initUser);
                         setPassword({ new: "", confirm: "" });
                       }}
-                      className="px-6 py-3 bg-gray-300 text-gray-800 font-semibold rounded-lg hover:bg-gray-400 transition duration-200"
+                      className="px-6 py-3 bg-gray-300 text-gray-800 font-semibold rounded-lg hover:bg-gray-400 transition duration-200 cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -444,7 +497,7 @@ export default function UserProfilePage() {
                   isProfileOwner && (
                     <button
                       onClick={() => setEditing(true)}
-                      className="px-6 py-3 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 transition duration-200"
+                      className="px-6 py-3 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 transition duration-200 cursor-pointer"
                     >
                       Edit Profile
                     </button>
@@ -479,7 +532,7 @@ const TabButton = ({
 }) => (
   <button
     onClick={onClick}
-    className={`py-3 px-6 text-sm font-medium transition duration-150 ${
+    className={`py-3 px-6 text-sm font-medium transition duration-150 cursor-pointer ${
       isActive
         ? "border-b-4 border-blue-600 text-blue-600"
         : "border-b-4 border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50"

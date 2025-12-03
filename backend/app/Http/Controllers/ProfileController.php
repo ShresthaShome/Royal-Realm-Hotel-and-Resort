@@ -51,14 +51,14 @@ class ProfileController extends Controller
                 'phone' => 'string|max:20|unique:users,phone,' . $user->id,
                 'email' => 'email|max:255|unique:users,email,' . $user->id,
                 'password' => 'string|min:8|max:100|confirmed',
-                'profile_picture' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:4096',
+                'profile_picture' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:4096',
                 'email_verified_at' => 'sometimes|nullable|date',
                 'phone_verified_at' => 'sometimes|nullable|date',
             ]);
         } catch (ValidationException $e) {
             return response()->json([
                 'status' => false,
-                'message' => 'Validation Error' . $e->getMessage(),
+                'message' => 'Validation Error: ' . $e->getMessage(),
             ]);
         }
 

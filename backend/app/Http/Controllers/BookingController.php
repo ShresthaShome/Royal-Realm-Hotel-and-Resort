@@ -158,57 +158,65 @@ class BookingController extends Controller
                 'check_out' => 'date|after:check_in',
                 'guest_count' => 'integer|min:1',
                 'total_price' => 'nullable|numeric|min:1',
-                'status' => 'in:pending,confirmed,cancelled',
+                'status' => 'in:pending,cancelled',
                 'payment_status' => 'in:pending,paid,failed',
                 'payment_id' => 'nullable|string|max:255',
             ]);
         } catch (ValidationException $e) {
             return response()->json([
                 'status' => false,
-                'message' => 'Validation Error',
+                'message' => 'Validation Error: ' . $e->getMessage(),
+            ], 422);
+        }
+
+        $room = $booking->room;
+
+        if (isset($data['check_in']) && isset($data['check_out'])) {
+
+            $overlapping = Booking::where('room_id', $room->id)
+                ->where('id', '!=', $booking->id)
+                ->whereIn('status', ['pending', 'confirmed'])
+                ->where(function ($query) use ($data) {
+                    $query->whereBetween('check_in', [$data['check_in'], $data['check_out']])
+                        ->orWhereBetween('check_out', [$data['check_in'], $data['check_out']])
+                        ->orWhere(function ($q) use ($data) {
+                            $q->where('check_in', '<=', $data['check_in'])
+                                ->where('check_out', '>=', $data['check_out']);
+                        });
+                })->exists();
+
+            if ($overlapping) {
+                return response()->json([
+                    'status' => false,
+                    'message' => 'Room is not available for selected dates',
+                ], 400);
+            }
+
+            $nights = (new DateTime($data['check_in']))->diff(new DateTime($data['check_out']))->days;
+            $totalPrice = $nights * $room->price_per_night;
+            $data['total_price'] = $totalPrice;
+        }
+
+        if (isset($data['check_in']) xor isset($data['check_out'])) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Both check-in and check-out are required when updating booking dates.'
             ], 422);
         }
 
 
-        $room = Room::find($data['room_id']);
-
-        $overlapping = Booking::where('room_id', $room->id)
-            ->whereIn('status', ['pending', 'confirmed'])
-            ->where(function ($query) use ($data) {
-                $query->whereBetween('check_in', [$data['check_in'], $data['check_out']])
-                    ->orWhereBetween('check_out', [$data['check_in'], $data['check_out']])
-                    ->orWhere(function ($q) use ($data) {
-                        $q->where('check_in', '<=', $data['check_in'])
-                            ->where('check_out', '>=', $data['check_out']);
-                    });
-            })->exists();
-
-        if ($overlapping) {
-            return response()->json([
-                'status' => false,
-                'message' => 'Room is not available for selected dates',
-            ], 400);
-        }
-
-        if ($data['guest_count'] > $room->capacity) {
+        if (isset($data['guest_count']) && $data['guest_count'] > $room->capacity) {
             return response()->json([
                 'status' => false,
                 'message' => 'Guest count exceeds room capacity',
             ], 400);
         }
 
-        if (!isset($data['total_price']) || $data['total_price'] < 1) {
-            $nights = (new DateTime($data['check_in']))->diff(new DateTime($data['check_out']))->days;
-            $totalPrice = $nights * $room->price_per_night;
-
-            $data['total_price'] = $totalPrice;
-        }
-
         $booking->update($data);
 
         Notification::create([
             'user_id' => $booking->user_id,
-            'title' => 'Booking Created',
+            'title' => 'Booking Updated',
             'message' => "Your booking (#{$booking->id}) for room {$booking->room->name} from {$booking->check_in} to {$booking->check_out} has been updated.",
         ]);
 
@@ -253,7 +261,7 @@ class BookingController extends Controller
     {
         $bookings = $room->bookings()
             ->whereDate('check_out', '>=', now())
-            ->get(['check_in', 'check_out']);
+            ->get(['id', 'check_in', 'check_out']);
 
         return response()->json([
             'status' => true,
