@@ -17,6 +17,7 @@ import Link from "next/link";
 import BookingCalendar from "@/components/BookingCalendar";
 import { DateRange } from "react-day-picker";
 import { formatISO } from "date-fns";
+import { useRouter } from "next/navigation";
 
 const CancelModal = ({
   booking,
@@ -187,6 +188,8 @@ export default function MyBookingsPage() {
   const [cancelId, setCancelId] = useState<number | null>(null);
   const [rescheduleId, setRescheduleId] = useState<number | null>(null);
 
+  const router = useRouter();
+
   const token = Cookies.get("authToken");
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -258,21 +261,7 @@ export default function MyBookingsPage() {
   }
 
   if (!token) {
-    return (
-      <div className="max-w-xl mx-auto p-10 mt-20 text-center bg-red-50 border border-red-200 rounded-2xl shadow-lg">
-        <XCircle className="w-10 h-10 mx-auto text-red-600 mb-4" />
-        <h1 className="text-2xl font-bold text-red-800 mb-2">
-          Authentication Required
-        </h1>
-        <p className="text-gray-600">
-          Please{" "}
-          <Link className="text-blue-500" href={"/login?redirect=bookings"}>
-            sign in
-          </Link>{" "}
-          to view your reservations.
-        </p>
-      </div>
-    );
+    return router.push("/login?redirect=bookings");
   }
 
   if (error) {

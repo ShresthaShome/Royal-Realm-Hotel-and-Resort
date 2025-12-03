@@ -150,6 +150,7 @@ export default function BookingPage() {
               className="w-full bg-gray-100 border-2 border-b-lime-400 rounded-lg p-2"
             />
           </div>
+
           <div className="p-2">
             <label className="font-medium">Children</label>
             <input
