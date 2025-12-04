@@ -89,7 +89,7 @@ class RoomController extends Controller
             ], 404);
         }
 
-    	$room->load('amenities', 'reviews.user');
+        $room->load('amenities', 'reviews.user');
 
         return response()->json([
             'status' => true,
@@ -181,5 +181,32 @@ class RoomController extends Controller
             'status' => true,
             'message' => 'Room deleted successfully'
         ]);
+    }
+
+    // GET /api/rooms?search=deluxe
+    public function search(Request $request)
+    {
+        $search = $request->query('search');
+
+        $rooms = Room::when($search, function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'LIKE', "%{$search}%")
+                        ->orWhere('description', 'LIKE', "%{$search}%")
+                        ->orWhere('room_type', 'LIKE', "%{$search}%")
+                        ->orWhere('price_per_night', 'LIKE', "%{$search}%");
+                });
+
+                $query->orWhereHas('amenities', function ($q) use ($search) {
+                    $q->where('name', 'LIKE', "%{$search}%")
+                        ->orWhere('description', 'LIKE', "%{$search}%");
+                });
+
+                $query->orWhereHas('reviews', function ($q) use ($search) {
+                    $q->where('comment', 'LIKE', "%{$search}%");
+                });
+            })
+            ->get();
+
+        return response()->json(['results' => $rooms]);
     }
 }

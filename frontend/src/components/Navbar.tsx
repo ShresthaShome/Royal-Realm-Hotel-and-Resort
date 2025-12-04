@@ -5,8 +5,9 @@ import { Menu, Search, UserRound, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 import Cookies from "js-cookie";
+import { getUser } from "@/lib/app";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -18,65 +19,26 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const lastScrollRef = useRef(0);
-  const lastPathRef = useRef(pathname);
 
   const [username, setUsername] = useState<string | null>(null);
-  const [isLoadingUsername, setIsLoadingUsername] = useState(false);
+  const [isLoadingUsername, setIsLoadingUsername] = useState(true);
 
   const token = Cookies.get("authToken") || null;
   const usernameCookie = Cookies.get("username") || null;
 
   useEffect(() => {
     setIsLoadingUsername(true);
-    const getUser = async () => {
-      try {
-        const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/user`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-
-        setUsername(res.data.username || null);
-        Cookies.set("username", res.data.username || null);
-      } catch (error) {
-        console.error("Error:", error);
-      } finally {
-        setIsLoadingUsername(false);
-      }
-    };
 
     if (usernameCookie) setUsername(usernameCookie);
 
-    if (token && !usernameCookie) getUser();
-    else {
+    if (token && !usernameCookie) {
+      getUser(setUsername);
+    } else {
       if (username) setUsername(username);
-      setIsLoadingUsername(false);
     }
+
+    setIsLoadingUsername(false);
   }, [token]);
-
-  // useEffect(() => {
-  //   if (pathname !== "/search") {
-  //     lastPathRef.current = pathname;
-  //     setQuery("");
-  //   }
-  // }, [pathname]);
-
-  // useEffect(() => {
-  //   if (!lastPathRef.current) return;
-
-  //   const timer = setTimeout(() => {
-  //     const trimmed = query.trim();
-
-  //     if (trimmed === "" && pathname !== lastPathRef.current) {
-  //       router.push(lastPathRef.current);
-  //     } else {
-  //       const target = `/search?q=${encodeURIComponent(trimmed)}`;
-  //       if (pathname !== target) {
-  //         router.push(target);
-  //       }
-  //     }
-  //   }, 300);
-
-  //   return () => clearTimeout(timer);
-  // }, [query, pathname, router]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -98,6 +60,18 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const handleSearch = () => {
+    if (!query.trim()) return;
+    setIsMenuOpen(false);
+    router.push(`/search?query=${query}`);
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Enter") {
+      handleSearch();
+    }
+  };
 
   const navLinks = [
     { href: "/", label: "Home" },
@@ -158,23 +132,27 @@ export default function Navbar() {
               placeholder="Search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={handleKeyDown}
               className="rounded-3xl border border-blue-500 h-9 p-5 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:bg-gray-300 outline-none bg-transparent pr-12 text-sm text-gray-800"
             />
-            <Search className="absolute right-3 top-2.5 h-4 w-5 text-gray-800" />
+            <Search
+              onClick={handleSearch}
+              className="absolute right-3 top-2.5 h-4 w-5 text-gray-800"
+            />
           </div>
 
           {isLoadingUsername ? (
             <></>
-          ) : username ? (
+          ) : username && token ? (
             <Link
-              href={`/@${username}`}
+              href={`/user/@${username}`}
               className={`text-gray-800 hover:text-gray-900 flex gap-1 items-center justify-center text-sm font-medium ${
-                !scrolled ? "text-white group-hover:text-black" : "text-black"
+                !scrolled ? "text-black group-hover:text-black" : "text-black"
               } mt-2`}
             >
               <UserRound
                 className={`h-6 w-6 mb-2 text-gray-700 ${
-                  !scrolled ? "text-white group-hover:text-black" : "text-black"
+                  !scrolled ? "text-black group-hover:text-black" : "text-black"
                 } mt-2`}
               />
               {username}
@@ -206,7 +184,7 @@ export default function Navbar() {
           {isMenuOpen ? (
             <X className="h-6 w-6 text-black" />
           ) : (
-            <Menu className="h-6 w-6 group-hover:text-black" />
+            <Menu className="h-6 w-6 text-black" />
           )}
         </button>
       </div>
@@ -231,9 +209,9 @@ export default function Navbar() {
 
         {isLoadingUsername ? (
           <></>
-        ) : username ? (
+        ) : username && token ? (
           <Link
-            href={`/@${username}`}
+            href={`/user/@${username}`}
             className="text-gray-800 flex gap-2 items-center px-2 text-lg font-medium border-b pb-4 w-full hover:text-red-500"
             onClick={() => setIsMenuOpen(false)}
           >
@@ -252,12 +230,16 @@ export default function Navbar() {
         <div className="relative w-4/5">
           <input
             type="text"
-            placeholder="Search for rooms or blog posts..."
+            placeholder="Search for rooms"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={handleKeyDown}
             className="rounded-xl h-10 p-4 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none bg-gray-100 w-full pr-12 text-sm text-gray-800"
           />
-          <Search className="absolute right-3 top-3 h-4 w-5 text-gray-800" />
+          <Search
+            onClick={handleSearch}
+            className="absolute right-3 top-3 h-4 w-5 text-gray-800 cursor-pointer"
+          />
         </div>
       </div>
     </nav>

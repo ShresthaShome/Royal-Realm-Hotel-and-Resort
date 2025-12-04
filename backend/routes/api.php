@@ -51,6 +51,8 @@ Route::get('/gallery/image/{gallery}', [GalleryController::class, 'show']);
 
 Route::post('/stripe/webhook', [StripeWebhookController::class, 'handleWebhook']);
 
+Route::get('/search', [RoomController::class, 'search']);
+
 Route::group(['middleware' => ['auth:sanctum']], function () {
   Route::get('/user', function (Request $request) {
     return $request->user();

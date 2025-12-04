@@ -49,7 +49,7 @@ export default function page() {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const IMAGE_URL = process.env.NEXT_PUBLIC_IMAGE_URL;
 
-  const token = useMemo(() => Cookies.get("authToken") || "mock_token", []);
+  const token = useMemo(() => Cookies.get("authToken"), []);
 
   const isProfileOwner = useMemo(() => {
     return initUser && username && initUser.username === username;
@@ -68,6 +68,8 @@ export default function page() {
     try {
       const profileData = (await axios.get(`${API_URL}/@${profileUsername}`))
         .data.user as User;
+
+      console.log("profileData", profileData);
 
       if (!profileData) {
         setInitUser(null);
@@ -91,12 +93,14 @@ export default function page() {
           headers: { Authorization: `Bearer ${token}` },
         });
 
+        console.log("res", res);
+
         setBookings(res.data.bookings || []);
       } else {
         setBookings([]);
       }
     } catch (err) {
-      toast.error("Failed to load user profile.");
+      toast.error(`Failed to load user profile.`);
     } finally {
       setLoading(false);
     }
@@ -237,7 +241,8 @@ export default function page() {
           </p>
           <p>
             Please wait a few minutes and try clicking the button below to
-            reload the page. Or go to home page.
+            reload the page. Or go to <Link href={"/"}>home page</Link> or{" "}
+            <Link href={"/login?redirect=user"}>login page</Link>.
           </p>
         </div>
 
@@ -269,7 +274,7 @@ export default function page() {
             >
               <div className="flex justify-between items-start mb-2">
                 <h3 className="font-semibold text-lg text-gray-800">
-                  {b.room.name} (Room {b.room.room_number})
+                  {b.room!.name} (Room {b.room!.room_number})
                 </h3>
                 <span
                   className={`px-3 py-1 text-sm font-medium rounded-full text-white ${
