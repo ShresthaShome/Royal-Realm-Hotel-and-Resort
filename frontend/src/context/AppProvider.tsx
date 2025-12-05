@@ -34,7 +34,6 @@ const AppContext = createContext<AppProviderType | undefined>(undefined);
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [mounted, setMounted] = useState(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [user, setUser] = useState<User | null>(null);
   const [authToken, setAuthToken] = useState<string | null>(null);
@@ -43,7 +42,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const token = Cookies.get("authToken") || null;
     setAuthToken(token);
-    setMounted(true);
   }, []);
 
   const fetchAndSetUser = async (token: string | null) => {
@@ -133,16 +131,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     toast.success("User logged out successfully!");
   };
 
-  if (!mounted) return <Loader />;
-
   return (
     <AppContext.Provider
       value={{ isLoading, authToken, user, login, register, logout }}
     >
-      <>
-        {isLoading && <Loader />}
-        {children}
-      </>
+      {children}
     </AppContext.Provider>
   );
 }

@@ -7,7 +7,7 @@ export default function Hero() {
 
   return (
     <section className="relative w-full h-[90vh] overflow-hidden">
-      {/* <video
+      <video
         className="hidden sm:block absolute inset-0 w-full h-full object-cover"
         src="https://core.dhakaregency.com/folders/hero-banner/files/Video-for-Website-(Horizontal)-@-DHAKA-REGENCY-01_1719834725029.webm"
         autoPlay
@@ -21,12 +21,12 @@ export default function Hero() {
         autoPlay
         loop
         muted
-      /> */}
+      />
 
       <div className="absolute inset-0 bg-black/50 z-10"></div>
 
       <div className="absolute z-20 top-1/2 left-6 sm:left-10 transform -translate-y-1/2 flex flex-col items-center w-full">
-        <h1 className="text-white font-bold text-3xl sm:text-5xl leading-tight">
+        <h1 className="text-white font-bold text-xl sm:text-3xl lg:text-5xl leading-tight">
           Ullas Shome's Hotel & Resort
         </h1>
 
