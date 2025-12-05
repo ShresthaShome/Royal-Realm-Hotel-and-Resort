@@ -1,44 +1,23 @@
 "use client";
 
-import axios from "axios";
 import { Menu, Search, UserRound, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
-import Cookies from "js-cookie";
-import { getUser } from "@/lib/app";
+import { useAppHook } from "@/context/AppProvider";
 
 export default function Navbar() {
+  const { authToken, user, logout } = useAppHook();
   const pathname = usePathname();
   const router = useRouter();
-  const [scrolled, setScrolled] = useState(false);
 
+  const [scrolled, setScrolled] = useState(false);
   const [hideNav, setHideNav] = useState(false);
   const [query, setQuery] = useState("");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const lastScrollRef = useRef(0);
-
-  const [username, setUsername] = useState<string | null>(null);
-  const [isLoadingUsername, setIsLoadingUsername] = useState(true);
-
-  const token = Cookies.get("authToken") || null;
-  const usernameCookie = Cookies.get("username") || null;
-
-  useEffect(() => {
-    setIsLoadingUsername(true);
-
-    if (usernameCookie) setUsername(usernameCookie);
-
-    if (token && !usernameCookie) {
-      getUser(setUsername);
-    } else {
-      if (username) setUsername(username);
-    }
-
-    setIsLoadingUsername(false);
-  }, [token]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -137,26 +116,37 @@ export default function Navbar() {
             />
             <Search
               onClick={handleSearch}
-              className="absolute right-3 top-2.5 h-4 w-5 text-gray-800"
+              className="absolute right-3 top-3 h-4 w-5 text-gray-800 cursor-pointer"
             />
           </div>
 
-          {isLoadingUsername ? (
-            <></>
-          ) : username && token ? (
-            <Link
-              href={`/user/@${username}`}
-              className={`text-gray-800 hover:text-gray-900 flex gap-1 items-center justify-center text-sm font-medium ${
-                !scrolled ? "text-black group-hover:text-black" : "text-black"
-              } mt-2`}
-            >
-              <UserRound
-                className={`h-6 w-6 mb-2 text-gray-700 ${
+          {user && authToken ? (
+            <>
+              <Link
+                href={`/user/@${user.username}`}
+                className={`text-gray-800 hover:text-gray-900 flex gap-1 items-center justify-center text-sm font-medium ${
                   !scrolled ? "text-black group-hover:text-black" : "text-black"
-                } mt-2`}
-              />
-              {username}
-            </Link>
+                }`}
+              >
+                <UserRound
+                  className={`h-6 w-6 mb-2 text-gray-700 ${
+                    !scrolled
+                      ? "text-black group-hover:text-black"
+                      : "text-black"
+                  } mt-2`}
+                />
+                {user.username}
+              </Link>
+
+              <button
+                className={`text-gray-800 hover:text-gray-900 flex gap-1 items-center justify-center text-sm font-medium m-0 p-0 text-left cursor-pointer ${
+                  !scrolled ? "group-hover:text-black" : "text-black"
+                }`}
+                onClick={() => logout()}
+              >
+                Logout
+              </button>
+            </>
           ) : (
             <Link
               href={"/login"}
@@ -207,16 +197,27 @@ export default function Navbar() {
           </Link>
         ))}
 
-        {isLoadingUsername ? (
-          <></>
-        ) : username && token ? (
-          <Link
-            href={`/user/@${username}`}
-            className="text-gray-800 flex gap-2 items-center px-2 text-lg font-medium border-b pb-4 w-full hover:text-red-500"
-            onClick={() => setIsMenuOpen(false)}
-          >
-            {username}
-          </Link>
+        {authToken ? (
+          user ? (
+            <>
+              <Link
+                href={`/user/@${user.username}`}
+                className="text-gray-800 px-2 text-lg font-medium py-2 w-full hover:text-red-500"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {user.username}
+              </Link>
+
+              <button
+                className="text-gray-800 hover:text-red-500 text-lg w-full pb-4 px-2 border-b m-0 p-0 text-left cursor-pointer"
+                onClick={() => logout()}
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <></>
+          )
         ) : (
           <Link
             href="/login"

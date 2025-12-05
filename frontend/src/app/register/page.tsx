@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import Image from "next/image";
-import { appHook } from "@/context/AppProvider";
+import { useAppHook } from "@/context/AppProvider";
+import Cookies from "js-cookie";
 
 type FormFields = {
   firstname: string;
@@ -27,7 +28,9 @@ export default function page() {
   });
 
   const router = useRouter();
-  const { register } = appHook();
+  const { register } = useAppHook();
+
+  const token = Cookies.get("authToken");
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -49,6 +52,8 @@ export default function page() {
       [name]: value,
     }));
   };
+
+  if (token) return router.push("/");
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-linear-to-br from-emerald-200 via-gray-100 to-indigo-200">

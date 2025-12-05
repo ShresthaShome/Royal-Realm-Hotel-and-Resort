@@ -12,6 +12,7 @@ import {
 import Cookies from "js-cookie";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import { type User } from "@/types/app";
 
 interface AppProviderType {
   isLoading: boolean;
@@ -33,12 +34,17 @@ const AppContext = createContext<AppProviderType | undefined>(undefined);
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export function AppProvider({ children }: { children: ReactNode }) {
+  const [mounted, setMounted] = useState(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [authToken, setAuthToken] = useState<string | null>(
-    Cookies.get("authToken") || null
-  );
-  const [user, setUser] = useState<any | null>(null);
+  const [user, setUser] = useState<User | null>(null);
+  const [authToken, setAuthToken] = useState<string | null>(null);
   const router = useRouter();
+
+  useEffect(() => {
+    const token = Cookies.get("authToken") || null;
+    setAuthToken(token);
+    setMounted(true);
+  }, []);
 
   const fetchAndSetUser = async (token: string | null) => {
     if (!token) {
@@ -77,9 +83,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       });
 
       if (response.data.status) {
-        const { token, username } = response.data;
+        const { token } = response.data;
         Cookies.set("authToken", token, { expires: 7 });
-        Cookies.set("username", username, { expires: 7 });
         setAuthToken(token);
         toast.success("Login successful!");
       } else {
@@ -87,8 +92,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
     } catch {
       toast.error("Login error");
-    } finally {
-      setIsLoading(false);
     }
   };
 
@@ -112,7 +115,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (response.data.status) {
         const token = response.data.token;
         Cookies.set("authToken", token, { expires: 7 });
-        Cookies.set("username", email.split("@")[0], { expires: 7 });
         setAuthToken(token);
         toast.success("Registration successful!");
         router.push("/");
@@ -121,17 +123,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
     } catch {
       toast.error("Registration error");
-    } finally {
-      setIsLoading(false);
     }
   };
 
   const logout: AppProviderType["logout"] = () => {
     Cookies.remove("authToken");
+    Cookies.remove("username");
     setAuthToken(null);
     toast.success("User logged out successfully!");
-    router.push("/");
   };
+
+  if (!mounted) return <Loader />;
 
   return (
     <AppContext.Provider
@@ -145,7 +147,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export const appHook = () => {
+export const useAppHook = () => {
   const context = useContext(AppContext);
   if (!context) throw new Error("Context will be wrapped inside AppProvider");
   return context;

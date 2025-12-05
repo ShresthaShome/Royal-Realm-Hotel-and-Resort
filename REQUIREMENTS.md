@@ -2,15 +2,15 @@
 
 
 
-\[ ] Rooms Page – All room types with photos, prices, capacity, amenities, and availability filters
+\[x] Rooms Page – All room types with photos, prices, capacity, amenities, and availability filters
 
 
 
-\[ ] Room Details Page – Full room description, photo gallery, available dates, and booking form
+\[x] Room Details Page – Full room description, photo gallery, available dates, and booking form
 
 
 
-\[ ] Booking Page – Select check-in/check-out dates, number of guests, and confirm reservation
+\[x] Booking Page – Select check-in/check-out dates, number of guests, and confirm reservation
 
 
 
@@ -18,15 +18,15 @@
 
 
 
-\[ ] My Bookings Page – Guests can view, cancel, or reschedule their reservations
+\[x] My Bookings Page – Guests can view, cancel, or reschedule their reservations
 
 
 
-\[ ] Login / Register Page – Create account, log in, verify email, and recover password via OTP
+\[x] Login / Register Page – Create account, log in, verify email, and recover password via OTP
 
 
 
-\[ ] User Profile Page – View and edit personal details, change password, and see booking history
+\[x] User Profile Page – View and edit personal details, change password, and see booking history
 
 
 
@@ -46,7 +46,7 @@
 
 
 
-\[ ] Contact Page – Hotel address, phone, map, and contact form for inquiries
+\[x] Contact Page – Hotel address, phone, map, and contact form for inquiries
 
 
 
@@ -58,27 +58,27 @@
 
 
 
-\[ ] Search Page - Search Page – Search for rooms or posts
+\[x] Search Page - Search Page – Search for rooms or posts
 
 
 
-\[ ] FAQ Page – Answers to common questions (check-in, cancellation, payment methods)
+\[x] FAQ Page – Answers to common questions (check-in, cancellation, payment methods)
 
 
 
-\[ ] Privacy Policy Page – Information about data protection and guest privacy
+\[x] Privacy Policy Page – Information about data protection and guest privacy
 
 
 
-\[ ] Terms \& Conditions Page – Booking, refund, and usage rules
+\[x] Terms \& Conditions Page – Booking, refund, and usage rules
 
 
 
-\[ ] Refund Policy Page – Details about refunds and cancellations
+\[x] Refund Policy Page – Details about refunds and cancellations
 
 
 
-\[ ] 404 Error Page – Custom page for not found or broken links
+\[x] 404 Error Page – Custom page for not found or broken links
 
 
 

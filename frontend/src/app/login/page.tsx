@@ -1,16 +1,20 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { appHook } from "@/context/AppProvider";
+import { useAppHook } from "@/context/AppProvider";
+import Cookies from "js-cookie";
+import Loader from "../loading";
 
 export default function page() {
   const [emailOrUserOrPhone, setEmailOrUserOrPhone] = useState("");
   const [password, setPassword] = useState("");
+  const token = Cookies.get("authToken");
+
   const router = useRouter();
-  const { login } = appHook();
+  const { login } = useAppHook();
 
   const redirect = useSearchParams().get("redirect") || "/";
 
@@ -21,6 +25,14 @@ export default function page() {
 
     router.push(redirect);
   };
+
+  useEffect(() => {
+    if (token) {
+      router.push("/");
+    }
+  }, [token]);
+
+  if (token) return <Loader />;
 
   return (
     <main className="min-h-screen max-lg:pt-4 flex items-center justify-center bg-linear-to-br from-emerald-200 via-gray-100 to-blue-200 ">
