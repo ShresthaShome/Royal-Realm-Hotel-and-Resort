@@ -5,6 +5,7 @@ import axios from "axios";
 import Loader from "../loading";
 import { type Room } from "@/types/app";
 import RoomCard from "@/components/RoomCard";
+import toast from "react-hot-toast";
 
 export default function page() {
   const [rooms, setRooms] = useState<Room[] | null>(null);
@@ -16,7 +17,7 @@ export default function page() {
         const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/rooms`);
         setRooms(res.data.rooms);
       } catch (err) {
-        console.error("Error fetching rooms:", err);
+        toast.error(`Error fetching rooms: ${err}`);
       } finally {
         setLoading(false);
       }

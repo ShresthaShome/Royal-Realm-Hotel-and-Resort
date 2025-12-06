@@ -5,6 +5,7 @@ import axios from "axios";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 
 export default function FeaturedRooms() {
   const [rooms, setRooms] = useState<Room[]>([]);
@@ -18,7 +19,7 @@ export default function FeaturedRooms() {
         const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/rooms`);
         setRooms(res.data.rooms);
       } catch (err) {
-        console.error("Error fetching rooms:", err);
+        toast.error(`Error fetching rooms: ${err}`);
       } finally {
         setLoading(false);
       }

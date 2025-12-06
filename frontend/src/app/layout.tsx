@@ -7,7 +7,7 @@ import { Toaster } from "react-hot-toast";
 import { AppProvider } from "@/context/AppProvider";
 
 export const metadata: Metadata = {
-  title: "Hotel Management App",
+  title: "Royal Realm Hotel & Resort",
   description: "Made with ❤️ by Shrestha Shome Ullas.",
 };
 

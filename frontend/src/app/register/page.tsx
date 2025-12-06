@@ -69,7 +69,7 @@ export default function page() {
           Create an Account
         </h2>
         <p className="text-center text-gray-600 dark:text-gray-300 mb-8">
-          Join us and explore our menu 🍽️
+          Join us and explore our luxury
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-1">
@@ -85,7 +85,7 @@ export default function page() {
                 value={form.firstname}
                 onChange={handleChange}
                 placeholder="Enter First Name"
-                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:ring-2 focus:ring-rose-500 focus:outline-none"
+                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
             <div>
@@ -99,7 +99,7 @@ export default function page() {
                 value={form.lastname}
                 onChange={handleChange}
                 placeholder="Enter Last Name"
-                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:ring-2 focus:ring-rose-500 focus:outline-none"
+                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
           </div>
@@ -116,7 +116,7 @@ export default function page() {
                 value={form.email}
                 onChange={handleChange}
                 placeholder="Enter Email Address"
-                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:ring-2 focus:ring-rose-500 focus:outline-none"
+                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
             <div>
@@ -130,7 +130,7 @@ export default function page() {
                 value={form.phone}
                 onChange={handleChange}
                 placeholder="Enter Phone Number"
-                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:ring-2 focus:ring-rose-500 focus:outline-none"
+                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
           </div>
@@ -147,7 +147,7 @@ export default function page() {
                 value={form.password}
                 onChange={handleChange}
                 placeholder="Enter Password"
-                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:ring-2 focus:ring-rose-500 focus:outline-none"
+                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
             <div>
@@ -161,7 +161,7 @@ export default function page() {
                 value={form.confirmPassword}
                 onChange={handleChange}
                 placeholder="Confirm Password"
-                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:ring-2 focus:ring-rose-500 focus:outline-none"
+                className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
               />
             </div>
           </div>

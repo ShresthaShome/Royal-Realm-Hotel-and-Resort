@@ -210,7 +210,6 @@ export default function MyBookingsPage() {
       setError(
         "Failed to load your booking history. Please ensure the API is running correctly."
       );
-      console.error("Booking fetch error:", err);
     } finally {
       setLoading(false);
     }

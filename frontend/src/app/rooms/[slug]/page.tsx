@@ -21,6 +21,7 @@ import "swiper/css/pagination";
 import { Pagination, Autoplay } from "swiper/modules";
 import ReviewSection from "@/components/Reviews";
 import { type Room } from "@/types/app";
+import toast from "react-hot-toast";
 
 interface StatusPillProps {
   status: "available" | "booked" | "maintenance";
@@ -74,7 +75,7 @@ export default function page() {
         router.push("/404");
       }
     } catch (error) {
-      console.error("Failed to fetch room:", error);
+      toast.error(`Failed to fetch room: ${error}`);
       router.push("/404");
     } finally {
       setLoading(false);

@@ -15,19 +15,19 @@ export default function Footer() {
           <p>Get E-mail updates about our latest services and special offers</p>
         </div>
 
-        <div className="flex gap-1 w-auto">
+        <div className="flex max-md:flex-col gap-1 w-auto">
           <input
             name="subscribe"
             type="email"
             placeholder="Enter your email"
             required
-            className="px-4 py-2 border border-gray-300 rounded-md h-full max-w-full min-w-100 min-h-15"
+            className="px-4 py-2 border border-gray-300 rounded-md h-full max-w-full min-w-20 md:min-w-100 min-h-15"
           />
 
           <input
             name="subscribe"
             type="submit"
-            className="bg-indigo-900 text-white px-4 py-2 rounded-md min-h-15 min-w-30 cursor-pointer"
+            className="bg-indigo-900 text-white px-4 py-2 rounded-md min-h-15 min-w-20 cursor-pointer"
             value={"Subscribe"}
             onClick={() => toast.success("Subscribed Successfully")}
           />
@@ -82,7 +82,6 @@ export default function Footer() {
         <div className="flex flex-wrap justify-center gap-6 text-sm lg:text-base">
           <Link href="/about">About Us</Link>
           <Link href="/contact">Contact</Link>
-          <Link href="/rooms">Rooms</Link>
           <Link href="/faq">FAQ</Link>
           <Link href="/privacy-policy">Privacy Policy</Link>
           <Link href="/terms">Terms & Conditions</Link>
