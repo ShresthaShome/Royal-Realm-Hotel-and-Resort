@@ -20,7 +20,7 @@
 
 [ ] Analytics Dashboard – View hotel statistics (occupancy, revenue, popular rooms)
 
-[ ] Email \& Notifications – Receive booking confirmations, reminders, and password reset OTPs
+[x] Email \& Notifications – Receive booking confirmations, reminders, and password reset OTPs
 
 [x] Contact Page – Hotel address, phone, map, and contact form for inquiries
 

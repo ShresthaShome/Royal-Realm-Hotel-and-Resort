@@ -56,7 +56,6 @@ export default function Navbar() {
     { href: "/", label: "Home" },
     { href: "/rooms", label: "Rooms" },
     { href: "/about", label: "About Us" },
-    { href: "/blogs", label: "Insights" },
     { href: "/contact", label: "Contact" },
   ];
 
@@ -75,7 +74,7 @@ export default function Navbar() {
       <div className="flex w-full lg:w-4/5 justify-between items-center px-4 lg:px-0">
         <Link href="/" className="order-2 lg:order-1 py-2 px-2 pt-4">
           <Image
-            src="https://placehold.co/70x90"
+            src="/logo.png"
             alt="Hotel Logo"
             width={70}
             height={90}

@@ -29,7 +29,7 @@ export default function page() {
   return (
     <main className="container mx-auto p-4 bg-linear-to-br bg-emerald-200 via-red-100 to-indigo-200 w-full">
       <h1 className="text-4xl mb-6 lg:text-6xl lg:font-bold lg:px-40 lg:py-12">
-        Ullas Shome's Hotel <br /> Rooms & Suites
+        The Royal Realm Hotel <br /> Rooms & Suites
       </h1>
       <div className="my-8 px-6 lg:px-40 flex flex-col items-center gap-6 w-full max-w-400">
         {rooms?.map((room) => (

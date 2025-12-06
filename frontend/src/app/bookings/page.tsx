@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import { type Booking } from "@/types/app";
 import toast from "react-hot-toast";
-import Link from "next/link";
 import BookingCalendar from "@/components/BookingCalendar";
 import { DateRange } from "react-day-picker";
 import { formatISO } from "date-fns";
@@ -35,8 +34,6 @@ const CancelModal = ({
   const handleCancel = async () => {
     setIsCanceling(true);
 
-    console.log("booking", booking);
-
     try {
       const res = await axios.post(
         `${API_URL}/bookings/${booking.id}`,
@@ -48,13 +45,10 @@ const CancelModal = ({
         }
       );
 
-      console.log("res.data.message", res.data.message);
-
       toast.success("Booking successfully cancelled.");
       onSuccess();
     } catch (err) {
       toast.error("Failed to cancel booking. Please try again.");
-      console.log("err", err);
       setIsCanceling(false);
     }
   };

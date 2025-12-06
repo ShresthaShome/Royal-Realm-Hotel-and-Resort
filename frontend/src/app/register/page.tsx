@@ -65,16 +65,6 @@ export default function page() {
   return (
     <main className="min-h-screen flex items-center justify-center bg-linear-to-br from-emerald-200 via-gray-100 to-indigo-200">
       <div className="relative w-full max-w-lg p-8 rounded-2xl bg-white/40 dark:bg-gray-900/40 backdrop-blur-md shadow-xl my-5">
-        <div className="flex justify-center mb-6">
-          <Image
-            src="/images/logo.png"
-            alt="Logo"
-            width={80}
-            height={80}
-            className="rounded-full shadow-md"
-          />
-        </div>
-
         <h2 className="text-3xl font-bold text-center text-gray-800 dark:text-white mb-2">
           Create an Account
         </h2>

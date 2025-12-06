@@ -1,36 +1,114 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Royal Realm Hotel & Resort – Web Application
 
-## Getting Started
+A modern, luxury-themed hotel web application built with **Next.js 15**, **TypeScript**, **Tailwind CSS**, and additional tools. This project simulates a complete hotel booking experience — from browsing rooms and suites to making reservations, managing bookings, and viewing offers and amenities.
 
-First, run the development server:
+## Table of Contents
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Pages](#pages)
+- [Deployment](#deployment)
+- [Installation](#installation)
+- [Usage](#usage)
+- [License](#license)
+
+## Features
+
+- **Home Page:** Hero section, luxury hotel intro, featured rooms, guest testimonials, booking CTA.
+- **Rooms & Suites:** View rooms, pricing, amenities list, image gallery, and booking button on each room.
+- **Booking System:** Select dates, guest count, view price breakdown, confirm bookings.
+- **User Authentication:** Register/Login, user profile, booking history, update profile data.
+- **Reviews & Testimonials:** Guest review list and ability to submit reviews (mock form).
+- **Amenities:** Spa, pool, gym, restaurant, conference hall, free Wi-Fi, parking.
+- **Contact & Support:** Contact form, location map, phone, email, FAQs.
+- **Responsive Design:** Fully mobile-friendly with smooth UI and animations.
+
+## Tech Stack
+
+- **Frontend:** Next.js 15 (App Router), TypeScript, React
+- **Styling:** Tailwind CSS
+- **Animations:** Framer Motion
+- **Icons:** Lucide-react
+- **Forms:** Custom UI components
+- **State Management:** useState & useEffect hooks
+- **API Call:** Axios
+
+## Project Structure
+
+/app
+/about
+/rooms
+/booking
+/user
+/contact
+/faq
+/terms
+/privacy-policy
+/refund-policy
+
+/components
+/ui (Reusable components: Button, Carousel, Checkbox, Input-OTP)
+
+/public
+/images
+
+## Pages
+
+| Page                     | Features                                                |
+| ------------------------ | ------------------------------------------------------- |
+| Home                     | Hero, featured rooms, offers, testimonials, booking CTA |
+| Rooms                    | Pricing, amenities, gallery, room details               |
+| Booking                  | Date selection, guest count, price summary              |
+| User Profile             | View & manage bookings, update info                     |
+| Contact                  | Form, map & details                                     |
+| FAQ                      | Booking & stay related questions                        |
+| Terms / Privacy / Refund | Hotel policies                                          |
+
+## Deployment
+
+[https://royal-realm-hotel.vercel.app/](https://royal-realm-hotel.vercel.app/)
+
+## Installation
+
+1. Clone the repository
+
+```
+git clone https://github.com/ShresthaShome/Royal-Realm-Hotel-and-Resort.git
+cd Royal-Realm-Hotel-and-Resort
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+npm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Run development server
 
-## Learn More
+```
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+4. Visit [http://localhost:3000](http://localhost:3000)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Usage
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Browse rooms, view amenities, and check offers.
+- Login/Register to manage bookings.
+- Make reservations and download invoices.
+- Submit feedback and contact support.
 
-## Deploy on Vercel
+Future Improvements:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Real backend integration
+- Payment gateway (Stripe, PayPal)
+- Admin dashboard
+- Multi-language support
+- Notifications & WhatsApp booking
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+This project is open-source and available under the MIT License.
+
+Developed with ❤️ by **Shrestha Shome Ullas** ✨

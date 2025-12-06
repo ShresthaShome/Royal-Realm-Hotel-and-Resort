@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-// import Footer from "@/components/Footer";
-// import ScrollToTopButton from "@/components/ScrollToTopButton";
+import Footer from "@/components/Footer";
+import ScrollToTopButton from "@/components/ScrollToTopButton";
 import { Toaster } from "react-hot-toast";
 import { AppProvider } from "@/context/AppProvider";
 
@@ -23,8 +23,8 @@ export default function RootLayout({
           <Toaster />
           <Navbar />
           {children}
-          {/* <Footer />
-          <ScrollToTopButton /> */}
+          <Footer />
+          <ScrollToTopButton />
         </AppProvider>
       </body>
     </html>

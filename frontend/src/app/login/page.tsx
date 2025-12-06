@@ -39,16 +39,6 @@ export default function page() {
   return (
     <main className="min-h-screen max-lg:pt-4 flex items-center justify-center bg-linear-to-br from-emerald-200 via-gray-100 to-blue-200 ">
       <div className="relative w-full max-w-md p-8 rounded-2xl bg-white/40 dark:bg-gray-900/40 backdrop-blur-md shadow-xl">
-        <div className="flex justify-center mb-6">
-          <Image
-            src="https://placehold.co/80x80"
-            alt="Logo"
-            width={80}
-            height={80}
-            className="rounded-full shadow-md"
-          />
-        </div>
-
         <h2 className="text-3xl font-bold text-center text-gray-800 dark:text-white mb-2">
           Welcome Back!
         </h2>

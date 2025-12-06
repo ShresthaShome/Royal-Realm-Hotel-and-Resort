@@ -114,7 +114,6 @@ export default function page() {
       }
     } catch (err) {
       setMessage("❌ Network error. Could not connect to the server.");
-      console.log("err", err);
     }
 
     setLoading(false);

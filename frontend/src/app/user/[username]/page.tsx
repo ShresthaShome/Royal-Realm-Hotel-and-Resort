@@ -69,8 +69,6 @@ export default function page() {
       const profileData = (await axios.get(`${API_URL}/@${profileUsername}`))
         .data.user as User;
 
-      console.log("profileData", profileData);
-
       if (!profileData) {
         setInitUser(null);
         setUser(null);
@@ -92,8 +90,6 @@ export default function page() {
         const res = await axios.get(`${API_URL}/bookings`, {
           headers: { Authorization: `Bearer ${token}` },
         });
-
-        console.log("res", res);
 
         setBookings(res.data.bookings || []);
       } else {

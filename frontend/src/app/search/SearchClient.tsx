@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import axios from "axios";
 import { type Room } from "@/types/app";
@@ -23,9 +22,7 @@ export default function SearchClient() {
       try {
         const res = await axios.get(`${API_URL}/search?search=${query}`);
         setRooms(res.data.results || []);
-        console.log("res.data", res.data);
       } catch (err) {
-        console.error("Error fetching rooms:", err);
         setRooms([]);
       } finally {
         setLoading(false);

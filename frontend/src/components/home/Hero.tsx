@@ -9,7 +9,7 @@ export default function Hero() {
     <section className="relative w-full h-[90vh] overflow-hidden">
       <video
         className="hidden sm:block absolute inset-0 w-full h-full object-cover"
-        src="https://core.dhakaregency.com/folders/hero-banner/files/Video-for-Website-(Horizontal)-@-DHAKA-REGENCY-01_1719834725029.webm"
+        src="Horizontal.mp4"
         autoPlay
         loop
         muted
@@ -17,7 +17,7 @@ export default function Hero() {
 
       <video
         className="block sm:hidden absolute inset-0 w-full h-full object-cover"
-        src="https://core.dhakaregency.com/folders/video/files/Vertical-Video_1719465753461.webm"
+        src="Vertical.mp4"
         autoPlay
         loop
         muted
@@ -27,7 +27,7 @@ export default function Hero() {
 
       <div className="absolute z-20 top-1/2 left-6 sm:left-10 transform -translate-y-1/2 flex flex-col items-center w-full">
         <h1 className="text-white font-bold text-xl sm:text-3xl lg:text-5xl leading-tight">
-          Ullas Shome's Hotel & Resort
+          Royal Realm Hotel & Resort
         </h1>
 
         <p className="text-white mt-3 text-sm sm:text-lg">

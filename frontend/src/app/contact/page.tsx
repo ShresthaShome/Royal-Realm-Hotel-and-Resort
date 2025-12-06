@@ -2,9 +2,12 @@
 
 import { Hourglass, MapPinHouse, PhoneCall } from "lucide-react";
 import { type ChangeEvent, type FormEvent, useState } from "react";
+import toast from "react-hot-toast";
 
 export default function page() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+
+  const [view, setView] = useState(true);
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -14,8 +17,9 @@ export default function page() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    alert("Message sent successfully (demo only).");
+    toast.success("Message sent successfully.");
     setForm({ name: "", email: "", message: "" });
+    setView(false);
   };
 
   return (
@@ -68,77 +72,79 @@ export default function page() {
           </div>
         </section>
 
-        <form
-          onSubmit={handleSubmit}
-          className="bg-white rounded-2xl shadow-lg p-8 space-y-6"
-        >
-          <h2 className="text-2xl font-semibold text-gray-800 mb-4">
-            Leave a Message
-          </h2>
-
-          <div>
-            <label
-              htmlFor="name"
-              className="block text-gray-700 font-medium mb-2"
-            >
-              Name
-            </label>
-            <input
-              id="name"
-              name="name"
-              value={form.name}
-              onChange={handleChange}
-              required
-              className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-yellow-500 focus:outline-none"
-              placeholder="Your full name"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-gray-700 font-medium mb-2"
-            >
-              Email
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              value={form.email}
-              onChange={handleChange}
-              required
-              className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-yellow-500 focus:outline-none"
-              placeholder="you@example.com"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="message"
-              className="block text-gray-700 font-medium mb-2"
-            >
-              Message
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              rows={5}
-              value={form.message}
-              onChange={handleChange}
-              required
-              className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-yellow-500 focus:outline-none resize-none"
-              placeholder="Write your message..."
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="hover:cursor-pointer w-full bg-indigo-500 text-white py-2 rounded-lg font-semibold hover:bg-yellow-600 transition"
+        {view && (
+          <form
+            onSubmit={handleSubmit}
+            className="bg-white rounded-2xl shadow-lg p-8 space-y-6"
           >
-            Send A Message
-          </button>
-        </form>
+            <h2 className="text-2xl font-semibold text-gray-800 mb-4">
+              Leave a Message
+            </h2>
+
+            <div>
+              <label
+                htmlFor="name"
+                className="block text-gray-700 font-medium mb-2"
+              >
+                Name
+              </label>
+              <input
+                id="name"
+                name="name"
+                value={form.name}
+                onChange={handleChange}
+                required
+                className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-yellow-500 focus:outline-none"
+                placeholder="Your full name"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="email"
+                className="block text-gray-700 font-medium mb-2"
+              >
+                Email
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                value={form.email}
+                onChange={handleChange}
+                required
+                className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-yellow-500 focus:outline-none"
+                placeholder="you@example.com"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="message"
+                className="block text-gray-700 font-medium mb-2"
+              >
+                Message
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows={5}
+                value={form.message}
+                onChange={handleChange}
+                required
+                className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-yellow-500 focus:outline-none resize-none"
+                placeholder="Write your message..."
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="hover:cursor-pointer w-full bg-indigo-500 text-white py-2 rounded-lg font-semibold hover:bg-yellow-600 transition"
+            >
+              Send A Message
+            </button>
+          </form>
+        )}
       </div>
     </main>
   );
