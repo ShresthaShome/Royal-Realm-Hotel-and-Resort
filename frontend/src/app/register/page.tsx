@@ -1,12 +1,13 @@
 "use client";
 
-import { type ChangeEvent, type FormEvent, useState } from "react";
+import { type ChangeEvent, type FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import Image from "next/image";
 import { useAppHook } from "@/context/AppProvider";
 import Cookies from "js-cookie";
+import Loader from "../loading";
 
 type FormFields = {
   firstname: string;
@@ -53,7 +54,13 @@ export default function page() {
     }));
   };
 
-  if (token) return router.push("/");
+  useEffect(() => {
+    if (token) {
+      router.push("/");
+    }
+  }, [token, router]);
+
+  if (token) return <Loader />;
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-linear-to-br from-emerald-200 via-gray-100 to-indigo-200">

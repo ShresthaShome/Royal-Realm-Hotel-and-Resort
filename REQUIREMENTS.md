@@ -1,4 +1,4 @@
-[ ] Home Page – Hotel introduction, featured rooms, special offers, guest reviews, booking button
+[x] Home Page – Hotel introduction, featured rooms, special offers, guest reviews, booking button
 
 [x] Rooms Page – All room types with photos, prices, capacity, amenities, and availability filters
 
@@ -40,4 +40,4 @@
 
 [x] 404 Error Page – Custom page for not found or broken links
 
-[ ] Overall Optimization – Smooth navigation, responsive design (specially for mobile), and fast loading
+[x] Overall Optimization – Smooth navigation, responsive design (specially for mobile), and fast loading

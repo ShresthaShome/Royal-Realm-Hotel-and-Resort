@@ -19,7 +19,7 @@ interface AppProviderType {
   authToken: string | null;
   user: any | null;
 
-  login: (emailOrUserOrPhone: string, password: string) => Promise<void>;
+  login: (emailOrUserOrPhone: string, password: string) => Promise<boolean>;
   register: (
     name: string,
     email: string,
@@ -85,11 +85,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
         Cookies.set("authToken", token, { expires: 7 });
         setAuthToken(token);
         toast.success("Login successful!");
+
+        return true;
       } else {
         toast.error(response.data.message || "Login failed!");
+        return false;
       }
     } catch {
       toast.error("Login error");
+      return false;
     }
   };
 

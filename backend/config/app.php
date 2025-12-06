@@ -13,7 +13,9 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'Hotel App'),
+
+    'owner' => env('APP_OWNER', 'Ullas Shome'),
 
     /*
     |--------------------------------------------------------------------------

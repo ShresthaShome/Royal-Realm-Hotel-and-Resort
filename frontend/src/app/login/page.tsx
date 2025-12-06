@@ -16,19 +16,21 @@ export default function page() {
   const router = useRouter();
   const { login } = useAppHook();
 
-  const redirect = useSearchParams().get("redirect") || "/";
+  const redirect = useSearchParams().get("redirect")
+    ? "/" + useSearchParams().get("redirect")
+    : "/";
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
-    await login(emailOrUserOrPhone, password);
+    const status = await login(emailOrUserOrPhone, password);
 
-    router.push(redirect);
+    if (status) router.push(redirect);
   };
 
   useEffect(() => {
     if (token) {
-      router.push("/");
+      router.push(redirect);
     }
   }, [token]);
 
@@ -83,11 +85,14 @@ export default function page() {
             />
           </div>
 
-          {/* <p className="ml-4 text-gray700 dark:text-gray-300 mt-6 text-sm">
-            <a href="/register" className="hover:underline font-semibold">
+          <p className="ml-4 text-gray700 dark:text-gray-300 mt-6 text-sm">
+            <a
+              href="/forgot-password"
+              className="hover:underline font-semibold"
+            >
               Forgot Password?
             </a>
-          </p> */}
+          </p>
 
           <div className="w-full flex justify-center gap-2">
             <Button

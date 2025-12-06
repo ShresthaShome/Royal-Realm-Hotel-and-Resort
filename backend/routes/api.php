@@ -42,7 +42,7 @@ Route::get('/comments/{blog:slug}', [CommentController::class, 'index']);
 Route::get('/staff', [StaffController::class, 'index']);
 Route::get('/staff/@{user:username}', [StaffController::class, 'show']);
 
-Route::post('/otp/sendReset', [OTPController::class, 'sendReset']);
+Route::post('/otp/reset', [OTPController::class, 'sendReset']);
 Route::post('/otp/resetPassword', [OTPController::class, 'resetPassword']);
 
 Route::get('/galleries', [GalleryController::class, 'galleries']);
