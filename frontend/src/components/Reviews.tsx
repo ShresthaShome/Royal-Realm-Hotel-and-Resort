@@ -7,6 +7,7 @@ import { toast } from "react-hot-toast";
 import { Star } from "lucide-react";
 import Link from "next/link";
 import { type Review } from "@/types/app";
+import { useAppHook } from "@/context/AppProvider";
 
 function ReviewForm({
   myRating,
@@ -74,11 +75,26 @@ export default function ReviewSection({
   const [myComment, setMyComment] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const token = Cookies.get("authToken");
-  const username = Cookies.get("username");
 
-  const [userReviewExists, setUserReviewExists] = useState(
-    reviews.find((r: Review) => r.user.username === username) || false
-  );
+  const { user } = useAppHook();
+
+  const [username, setUsername] = useState("");
+  const [userReviewExists, setUserReviewExists] = useState(false);
+
+  useEffect(() => {
+    if (user) {
+      setUsername(user.username || "");
+    }
+  }, [user]);
+
+  useEffect(() => {
+    if (username) {
+      setUserReviewExists(
+        reviews.some((r: Review) => r.user.username === username)
+      );
+    }
+  }, [username, reviews]);
+
   const [isEditingReview, setIsEditingReview] = useState(false);
 
   const loadReviews = async () => {
@@ -87,11 +103,10 @@ export default function ReviewSection({
       const res = await axios.get(`${API_URL}/${slug}/reviews`);
       setReviews(res.data.reviews || []);
 
-      if (token) {
-        const my = res.data.reviews.find(
-          (r: Review) => r.user.username === username
+      if (token && username) {
+        setUserReviewExists(
+          res.data.reviews.some((r: Review) => r.user.username === username)
         );
-        if (my) setUserReviewExists(true);
       }
     } catch {
       toast.error("Failed to load reviews.");

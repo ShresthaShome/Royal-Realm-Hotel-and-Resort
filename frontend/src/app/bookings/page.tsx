@@ -18,6 +18,8 @@ import { DateRange } from "react-day-picker";
 import { formatISO } from "date-fns";
 import { useRouter } from "next/navigation";
 
+const token = Cookies.get("authToken");
+
 const CancelModal = ({
   booking,
   onClose,
@@ -29,13 +31,12 @@ const CancelModal = ({
 }) => {
   const [isCanceling, setIsCanceling] = useState(false);
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const token = Cookies.get("authToken");
 
   const handleCancel = async () => {
     setIsCanceling(true);
 
     try {
-      const res = await axios.post(
+      await axios.post(
         `${API_URL}/bookings/${booking.id}`,
         { status: "cancelled", _method: "PATCH" },
         {
@@ -103,7 +104,6 @@ const RescheduleModal = ({
   const [isSaving, setIsSaving] = useState(false);
 
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
-  const token = Cookies.get("authToken");
 
   const handleSave = async () => {
     if (!dates?.from || !dates?.to) {
@@ -112,7 +112,7 @@ const RescheduleModal = ({
 
     setIsSaving(true);
     try {
-      const res = await axios.post(
+      await axios.post(
         `${API_URL}/bookings/${booking.id}`,
         {
           check_in: formatISO(dates.from),
@@ -124,7 +124,7 @@ const RescheduleModal = ({
         }
       );
 
-      toast.success(`Booking ID ${booking.id} rescheduled successfully.`);
+      toast.success(`Booking has been rescheduled successfully.`);
       onSuccess(dates.from.toString(), dates.to.toString());
       onClose();
     } catch (err) {
@@ -174,7 +174,7 @@ const RescheduleModal = ({
   );
 };
 
-export default function MyBookingsPage() {
+export default function page() {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -184,7 +184,6 @@ export default function MyBookingsPage() {
 
   const router = useRouter();
 
-  const token = Cookies.get("authToken");
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
   const fetchBookings = useCallback(async () => {
@@ -234,7 +233,7 @@ export default function MyBookingsPage() {
               ...b,
               check_in: newCheckIn,
               check_out: newCheckOut,
-              status: "confirmed",
+              status: "pending",
             }
           : b
       )
@@ -253,9 +252,18 @@ export default function MyBookingsPage() {
     );
   }
 
-  if (!token) {
-    return router.push("/login?redirect=bookings");
-  }
+  if (!token)
+    return (
+      <main className="w-full h-[80vh] flex flex-col justify-center items-center">
+        <h1 className="text-3xl mb-4 font-semibold">Please log in to book.</h1>
+        <button
+          onClick={() => router.push(`/login?redirect=bookings`)}
+          className="bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-lg cursor-pointer"
+        >
+          Login
+        </button>
+      </main>
+    );
 
   if (error) {
     return (
@@ -312,10 +320,11 @@ export default function MyBookingsPage() {
                       </span>
                     </h2>
                     <p className="text-gray-600 mt-1">
-                      Check-in: {new Date(b.check_in).toLocaleDateString()}
+                      Check-in:{" "}
+                      {new Date(b.check_in).toLocaleDateString("IN-en")}
                       <span className="mx-2">→</span>
                       Check-out:
-                      {new Date(b.check_out).toLocaleDateString()}
+                      {new Date(b.check_out).toLocaleDateString("IN-en")}
                     </p>
                     <p className="font-extrabold text-2xl text-indigo-700 mt-3">
                       ${b.total_price ?? 0}

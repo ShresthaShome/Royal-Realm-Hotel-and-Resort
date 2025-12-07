@@ -2,51 +2,27 @@
 
 import { useState, useEffect } from "react";
 import axios from "axios";
-import { useParams, usePathname, useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import Cookies from "js-cookie";
 import toast from "react-hot-toast";
 import Loader from "@/app/loading";
 import BookingCalendar from "@/components/BookingCalendar";
 import { type Room } from "@/types/app";
-import { differenceInDays } from "date-fns";
+import { differenceInDays, formatISO } from "date-fns";
+import { useAppHook } from "@/context/AppProvider";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-export default function BookingPage() {
+export default function page() {
   const router = useRouter();
   const slug = useParams()?.slug as string;
-
-  const [user, setUser] = useState<any | null>(null);
+  const { user } = useAppHook();
   const [room, setRoom] = useState<Room | null>(null);
   const [range, setRange] = useState<any>(undefined);
   const [adults, setAdults] = useState(1);
   const [children, setChildren] = useState(0);
   const [bookingLoading, setBookingLoading] = useState(false);
-  const [loading, setLoading] = useState(true);
   const token = Cookies.get("authToken");
-
-  useEffect(() => {
-    const fetchUser = async () => {
-      setLoading(true);
-      if (!token) {
-        setLoading(false);
-        return;
-      }
-
-      await axios
-        .get(`${API_URL}/user`, {
-          headers: { Authorization: `Bearer ${token}` },
-        })
-        .then((res) => setUser(res.data))
-        .catch(() => {
-          Cookies.remove("authToken");
-          setUser(null);
-        });
-      setLoading(false);
-    };
-
-    fetchUser();
-  }, [token]);
 
   useEffect(() => {
     axios
@@ -86,8 +62,8 @@ export default function BookingPage() {
         `${API_URL}/bookings`,
         {
           room_id: room?.id,
-          check_in: range.from.toISOString().split("T")[0],
-          check_out: range.to.toISOString().split("T")[0],
+          check_in: formatISO(range.from),
+          check_out: formatISO(range.to),
           guest_count: adults + children,
         },
         { headers: { Authorization: `Bearer ${token}` } }
@@ -104,14 +80,12 @@ export default function BookingPage() {
     }
   };
 
-  if (!user && !loading)
+  if (!user)
     return (
       <main className="w-full h-[80vh] flex flex-col justify-center items-center">
         <h1 className="text-3xl mb-4 font-semibold">Please log in to book.</h1>
         <button
-          onClick={() =>
-            router.push(`/login?redirect=${encodeURIComponent(usePathname())}`)
-          }
+          onClick={() => router.push(`/login?redirect=book/${slug}`)}
           className="bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-lg cursor-pointer"
         >
           Login
@@ -119,7 +93,7 @@ export default function BookingPage() {
       </main>
     );
 
-  if (bookingLoading || loading) return <Loader />;
+  if (bookingLoading) return <Loader />;
 
   return (
     <main className="bg-linear-to-br from-emerald-50 via-gray-100 to-indigo-200 w-full lg:p-32 lg:pt-6 mx-auto p-6 bg-white rounded-xl shadow-lg">

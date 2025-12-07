@@ -45,7 +45,10 @@ export default function page() {
 
       <section className="text-center max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-4xl lg:text-5xl font-extrabold text-gray-900 mb-6">
-          Welcome to <span className="text-emerald-600">The Grand Hotel</span>
+          Welcome to{" "}
+          <span className="max-md:block text-emerald-600">
+            The Royal Realm Hotel & Resort
+          </span>
         </h2>
         <p className="text-gray-600 text-xl lg:text-2xl mb-8">
           Experience luxury and comfort like never before. Our hotel offers

@@ -212,6 +212,7 @@ class BookingController extends Controller
             ], 400);
         }
 
+        $booking->status = 'pending';
         $booking->update($data);
 
         Notification::create([
@@ -261,6 +262,7 @@ class BookingController extends Controller
     {
         $bookings = $room->bookings()
             ->whereDate('check_out', '>=', now())
+	    ->where('status', '!=', 'cancelled')
             ->get(['id', 'check_in', 'check_out']);
 
         return response()->json([

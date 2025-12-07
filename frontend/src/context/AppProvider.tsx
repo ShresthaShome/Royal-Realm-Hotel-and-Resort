@@ -1,6 +1,5 @@
 "use client";
 
-import Loader from "@/app/loading";
 import axios from "axios";
 import {
   createContext,
@@ -17,7 +16,7 @@ import { type User } from "@/types/app";
 interface AppProviderType {
   isLoading: boolean;
   authToken: string | null;
-  user: any | null;
+  user: User | null;
 
   login: (emailOrUserOrPhone: string, password: string) => Promise<boolean>;
   register: (
@@ -28,6 +27,7 @@ interface AppProviderType {
     password_confirmation: string
   ) => Promise<void>;
   logout: () => void;
+  refresh: () => void;
 }
 
 const AppContext = createContext<AppProviderType | undefined>(undefined);
@@ -56,6 +56,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const res = await axios.get(`${API_URL}/user`, {
         headers: { Authorization: `Bearer ${token}` },
       });
+
       setUser(res.data);
     } catch {
       setUser(null);
@@ -130,14 +131,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const logout: AppProviderType["logout"] = () => {
     Cookies.remove("authToken");
-    Cookies.remove("username");
     setAuthToken(null);
     toast.success("User logged out successfully!");
   };
 
+  const refresh: AppProviderType["refresh"] = () => {
+    fetchAndSetUser(authToken);
+  };
+
   return (
     <AppContext.Provider
-      value={{ isLoading, authToken, user, login, register, logout }}
+      value={{ isLoading, authToken, user, login, register, logout, refresh }}
     >
       {children}
     </AppContext.Provider>

@@ -1,21 +1,21 @@
 "use client";
 
-export default function AboutUs() {
+export default function page() {
   return (
     <main className="min-h-screen bg-white text-gray-800 py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl font-extrabold text-gray-900 mb-6 border-b-2 border-rose-600 pb-2">
+        <h1 className="text-4xl font-extrabold text-gray-900 mb-6 border-b-2 border-emerald-600 pb-2">
           Our Story
         </h1>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-rose-600 mb-4">
+          <h2 className="text-2xl font-semibold text-emerald-600 mb-4">
             A Legacy of Hospitality
           </h2>
           <p className="text-lg text-gray-700 mb-4 leading-relaxed">
-            <b>The Royal Realm Hotel</b> was established in 2018 with a singular
-            vision: to create a sanctuary of comfort and sophistication for
-            global travelers. Founded on the principles of traditional
+            <b>The Royal Realm Hotel & Resort</b> was established in 2018 with a
+            singular vision: to create a sanctuary of comfort and sophistication
+            for global travelers. Founded on the principles of traditional
             hospitality, we embarked on a mission to blend timeless elegance
             with modern amenities, offering a truly distinctive stay experience.
             Our commitment goes beyond providing accommodation; we strive to
@@ -33,7 +33,7 @@ export default function AboutUs() {
         <hr className="my-8 border-gray-200" />
 
         <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-rose-600 mb-4">
+          <h2 className="text-2xl font-semibold text-emerald-600 mb-4">
             Our Commitment and Values
           </h2>
           <p className="text-lg text-gray-700 mb-4 leading-relaxed">
@@ -54,7 +54,7 @@ export default function AboutUs() {
         <hr className="my-8 border-gray-200" />
 
         <section>
-          <h2 className="text-2xl font-semibold text-rose-600 mb-4">
+          <h2 className="text-2xl font-semibold text-emerald-600 mb-4">
             The Perfect Location
           </h2>
           <p className="text-lg text-gray-700 leading-relaxed">

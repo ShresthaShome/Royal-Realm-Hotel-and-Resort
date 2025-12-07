@@ -10,6 +10,9 @@ import Loader from "@/app/loading";
 import NotFound from "@/app/not-found";
 import { Camera } from "lucide-react";
 import Link from "next/link";
+import { useAppHook } from "@/context/AppProvider";
+
+const token = Cookies.get("authToken");
 
 export default function page() {
   const params = useParams();
@@ -39,7 +42,8 @@ export default function page() {
     confirm: "",
   });
 
-  const [username, setUsername] = useState(Cookies.get("username") || "");
+  const { refresh, user: authUser } = useAppHook();
+  const [username, setUsername] = useState("");
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -49,7 +53,9 @@ export default function page() {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const IMAGE_URL = process.env.NEXT_PUBLIC_IMAGE_URL;
 
-  const token = useMemo(() => Cookies.get("authToken"), []);
+  useEffect(() => {
+    setUsername(authUser?.username || "");
+  }, [authUser]);
 
   const isProfileOwner = useMemo(() => {
     return initUser && username && initUser.username === username;
@@ -106,7 +112,7 @@ export default function page() {
     if (profileUsername) {
       fetchProfileData();
     }
-  }, [profileUsername, token]);
+  }, [profileUsername, token, username]);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -121,7 +127,10 @@ export default function page() {
 
       const reader = new FileReader();
       reader.onloadend = () =>
-        setUser({ ...user, profile_picture: reader.result as string });
+        setUser((prev) =>
+          prev ? { ...prev, profile_picture: reader.result as string } : prev
+        );
+
       reader.readAsDataURL(file);
     }
   };
@@ -173,11 +182,11 @@ export default function page() {
         }
       );
 
-      if (!res.data.status) return toast.error("Profile data is wrong.");
+      if (!res.data.status)
+        return toast.error(`Profile data is wrong. ${res.data.message}`);
 
       if (res.data.status && res.data.user.username !== username) {
-        Cookies.set("username", res.data.user.username);
-        setUsername(res.data.user.username);
+        refresh();
       }
 
       setPassword({ new: "", confirm: "" });
@@ -253,52 +262,6 @@ export default function page() {
       </div>
     );
   }
-
-  const BookingHistory = () => (
-    <div className="space-y-4">
-      {bookings.length === 0 ? (
-        <p className="text-gray-500 italic">
-          No bookings found in your history.
-        </p>
-      ) : (
-        <div className="grid gap-4">
-          {bookings.map((b) => (
-            <Link
-              href="/bookings"
-              key={b.id}
-              className="p-4 border border-gray-200 rounded-xl shadow-sm transition duration-300 hover:shadow-lg"
-            >
-              <div className="flex justify-between items-start mb-2">
-                <h3 className="font-semibold text-lg text-gray-800">
-                  {b.room!.name} (Room {b.room!.room_number})
-                </h3>
-                <span
-                  className={`px-3 py-1 text-sm font-medium rounded-full text-white ${
-                    b.status === "completed"
-                      ? "bg-green-500"
-                      : b.status === "pending"
-                      ? "bg-yellow-500"
-                      : "bg-red-500"
-                  }`}
-                >
-                  {b.status.charAt(0).toUpperCase() + b.status.slice(1)}
-                </span>
-              </div>
-              <p className="text-sm text-gray-600 mb-1">
-                Check-in: {new Date(b.check_in).toLocaleDateString("en-IN")}
-              </p>
-              <p className="text-sm text-gray-600 mb-1">
-                Check-out: {new Date(b.check_out).toLocaleDateString("en-IN")}
-              </p>
-              <p className="text-sm font-bold text-blue-700 mt-2">
-                Total: ${b.total_price || 0}
-              </p>
-            </Link>
-          ))}
-        </div>
-      )}
-    </div>
-  );
 
   return (
     <main className="w-full h-full min-h-screen p-4 bg-linear-to-br from-emerald-200 via-gray-100 to-blue-200">
@@ -405,7 +368,7 @@ export default function page() {
                   value={user.username}
                   disabled={!editing}
                   onChange={handleUserChange}
-                  placeholder="Phone Number (e.g., +1 555 123 4567)"
+                  placeholder="Username"
                   className="mt-1 block w-full border border-gray-300 p-3 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150 disabled:bg-gray-100 disabled:text-gray-500"
                 />
               </label>
@@ -512,7 +475,10 @@ export default function page() {
               )}
             </div>
           )}
-          {activeTab === "history" && isProfileOwner && <BookingHistory />}
+
+          {activeTab === "history" && isProfileOwner && (
+            <BookingHistory bookings={bookings} />
+          )}
           {activeTab === "history" && !isProfileOwner && (
             <p className="text-gray-500 italic">Booking history is private.</p>
           )}
@@ -541,4 +507,48 @@ const TabButton = ({
   >
     {label}
   </button>
+);
+
+const BookingHistory = ({ bookings }: { bookings: Booking[] }) => (
+  <div className="space-y-4">
+    {bookings.length === 0 ? (
+      <p className="text-gray-500 italic">No bookings found in your history.</p>
+    ) : (
+      <div className="grid gap-4">
+        {bookings.map((b) => (
+          <Link
+            href="/bookings"
+            key={b.id}
+            className="p-4 border border-gray-200 rounded-xl shadow-sm transition duration-300 hover:shadow-lg"
+          >
+            <div className="flex justify-between items-start mb-2">
+              <h3 className="font-semibold text-lg text-gray-800">
+                {b.room!.name} (Room {b.room!.room_number})
+              </h3>
+              <span
+                className={`px-3 py-1 text-sm font-medium rounded-full text-white ${
+                  b.status === "completed"
+                    ? "bg-green-500"
+                    : b.status === "pending"
+                    ? "bg-yellow-500"
+                    : "bg-red-500"
+                }`}
+              >
+                {b.status.charAt(0).toUpperCase() + b.status.slice(1)}
+              </span>
+            </div>
+            <p className="text-sm text-gray-600 mb-1">
+              Check-in: {new Date(b.check_in).toLocaleDateString("en-IN")}
+            </p>
+            <p className="text-sm text-gray-600 mb-1">
+              Check-out: {new Date(b.check_out).toLocaleDateString("en-IN")}
+            </p>
+            <p className="text-sm font-bold text-blue-700 mt-2">
+              Total: ${b.total_price || 0}
+            </p>
+          </Link>
+        ))}
+      </div>
+    )}
+  </div>
 );
