@@ -67,7 +67,7 @@ A modern, luxury-themed hotel web application built with **Next.js 15**, **TypeS
 
 ## Deployment
 
-[https://royal-realm-hotel.vercel.app/](https://royal-realm-hotel.vercel.app/)
+Only Frontend: [https://royal-realm-hotel.vercel.app/](https://royal-realm-hotel.vercel.app/)
 
 ## Installation
 
@@ -75,22 +75,22 @@ A modern, luxury-themed hotel web application built with **Next.js 15**, **TypeS
 
 ```
 git clone https://github.com/ShresthaShome/Royal-Realm-Hotel-and-Resort.git
-cd Royal-Realm-Hotel-and-Resort
+cd Royal-Realm-Hotel-and-Resort/backend
 ```
 
 2. Install dependencies
 
 ```
-npm install
+composer install
 ```
 
 3. Run development server
 
 ```
-npm run dev
+php artisan serve
 ```
 
-4. Visit [http://localhost:3000](http://localhost:3000)
+4. After this you only need to visit frontend at deployed website [https://royal-realm-hotel.vercel.app/](https://royal-realm-hotel.vercel.app/). That's all.
 
 ## Usage
 
